@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Alexander Graham</title>
+    <!-- Google Font: Open Sans (400 Regular & 600 Semi-Bold) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. GLOBAL DESIGN TOKENS
+           ========================================================================== */
+        :root {
+            /* Typography (Open Sans across everything) */
+            --font-family: 'Open Sans', sans-serif;
+            --font-size-body: 16px;
+            --font-size-small: 13px;
+
+            /* Color Palette */
+            --color-bg: #f9f9f9;
+            --color-surface: #ffffff;
+            --color-text-primary: #111111;
+            --color-text-secondary: #555555;
+            --color-border: #e5e5e5;
+
+            /* Layout & Spacing */
+            --max-width: 1200px;
+            --transition-speed: 0.25s ease;
+        }
+
+        /* ==========================================================================
+           2. BASE STYLES & RESET
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-body);
+            font-weight: 400;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ==========================================================================
+           3. NAVIGATION BAR & FOOTER
+           ========================================================================== */
+        .header, .footer {
+            width: 100%;
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .footer {
+            border-bottom: none;
+            border-top: 1px solid var(--color-border);
+            margin-top: auto;
+        }
+
+        .nav-container, .footer-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            width: 100%;
+            justify-content: space-between;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-links a {
+            display: block;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.8px;
+            transition: color var(--transition-speed);
+            text-align: justify;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--color-text-secondary);
+        }
+
+        .footer-text {
+            text-transform: uppercase;
+            font-weight: 400;
+            font-size: var(--font-size-body);
+            letter-spacing: 1px;
+            color: var(--color-text-primary);
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           4. MAIN CONTENT & FORM CONTAINER
+           ========================================================================== */
+        .main-container {
+            max-width: var(--max-width);
+            width: 100%;
+            margin: 60px auto;
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .page-heading {
+            font-size: var(--font-size-body);
+            font-weight: 600; /* Semi-Bold */
+            text-transform: uppercase;
+            color: var(--color-text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .page-intro {
+            font-size: var(--font-size-body);
+            font-weight: 400;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* Placeholder container for Zite Contact Form embed */
+        .zite-form-wrapper {
+            width: 100%;
+            max-width: 700px;
+            min-height: 400px;
+            background-color: var(--color-surface);
+            border: 1px dashed var(--color-border);
+            border-radius: 4px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .zite-placeholder-text {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-body);
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+ <!-- NAV BAR -->
+    <header class="header">
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="archive.html">Archive</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-container">
+        <h1 class="page-heading">CONTACT</h1>
+        
+        <p class="page-intro">
+            For project inquiries, collaboration requests, or general information, please use the contact form below.
+        </p>
+
+        <!-- ZITE CONTACT FORM CONTAINER -->
+        <div class="zite-form-wrapper" id="zite-form-container">
+            <!-- Paste your Zite Contact Form embed code here -->
+            <p class="zite-placeholder-text">
+                [ ZITE CONTACT FORM EMBED PLACEHOLDER ]
+            </p>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Kit — Alexander Graham</title>
+    <!-- Google Font: Open Sans (400 Regular & 600 Semi-Bold) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. GLOBAL DESIGN TOKENS
+           ========================================================================== */
+        :root {
+            /* Typography (Open Sans across everything) */
+            --font-family: 'Open Sans', sans-serif;
+            --font-size-body: 16px;
+            --font-size-small: 13px;
+
+            /* Color Palette */
+            --color-bg: #f9f9f9;
+            --color-surface: #ffffff;
+            --color-text-primary: #111111;
+            --color-text-secondary: #555555;
+            --color-border: #e5e5e5;
+            --color-accent: #111111;
+
+            /* Layout & Spacing */
+            --max-width: 1200px;
+            --transition-speed: 0.25s ease;
+        }
+
+        /* ==========================================================================
+           2. BASE STYLES & RESET
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-body);
+            font-weight: 400;
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ==========================================================================
+           3. NAVIGATION BAR & FOOTER
+           ========================================================================== */
+        .header, .footer {
+            width: 100%;
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .footer {
+            border-bottom: none;
+            border-top: 1px solid var(--color-border);
+            margin-top: auto;
+        }
+
+        .nav-container, .footer-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+            width: 100%;
+            justify-content: space-between;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            flex: 1;
+            text-align: center;
+        }
+
+        .nav-links a {
+            display: block;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.8px;
+            transition: color var(--transition-speed);
+            text-align: justify;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--color-text-secondary);
+        }
+
+        .footer-text {
+            text-transform: uppercase;
+            font-weight: 400;
+            font-size: var(--font-size-body);
+            letter-spacing: 1px;
+            color: var(--color-text-primary);
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           4. COMMISSION ANNOUNCEMENT BAR
+           ========================================================================== */
+        .commission-bar {
+            width: 100%;
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .commission-content {
+            max-width: var(--max-width);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .commission-title {
+            font-size: var(--font-size-body);
+            font-weight: 600; /* Semi-Bold */
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-text-primary);
+        }
+
+        .commission-btn {
+            display: inline-block;
+            text-decoration: none;
+            font-size: var(--font-size-small);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-text-primary);
+            padding: 8px 18px;
+            transition: all var(--transition-speed);
+            background: transparent;
+        }
+
+        .commission-btn:hover {
+            background-color: var(--color-text-primary);
+            color: var(--color-surface);
+        }
+
+        /* ==========================================================================
+           5. MAIN CONTENT LAYOUT
+           ========================================================================== */
+        .main-container {
+            max-width: var(--max-width);
+            width: 100%;
+            margin: 40px auto 60px auto;
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-small);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color var(--transition-speed);
+            width: fit-content;
+        }
+
+        .back-link:hover {
+            color: var(--color-text-primary);
+        }
+
+        /* Two-Column Detail Layout */
+        .resource-detail-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        @media (max-width: 868px) {
+            .resource-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .commission-content {
+                justify-content: center;
+            }
+        }
+
+        /* ==========================================================================
+           6. SLIDESHOW COMPONENT
+           ========================================================================== */
+        .slideshow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .slideshow-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            transition: opacity var(--transition-speed);
+        }
+
+        .slide-img.active {
+            display: block;
+        }
+
+        /* Navigation Arrows */
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed);
+            z-index: 10;
+        }
+
+        .slide-nav:hover {
+            background: var(--color-text-primary);
+            color: var(--color-surface);
+        }
+
+        .slide-prev { left: 12px; }
+        .slide-next { right: 12px; }
+
+        /* Thumbnails Strip */
+        .slideshow-thumbs {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .thumb-item {
+            width: 80px;
+            height: 56px;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all var(--transition-speed);
+            flex-shrink: 0;
+        }
+
+        .thumb-item.active,
+        .thumb-item:hover {
+            opacity: 1;
+            border-color: var(--color-text-primary);
+        }
+
+        /* ==========================================================================
+           7. RESOURCE DETAILS & INCLUDES LIST
+           ========================================================================== */
+        .resource-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .resource-heading {
+            font-size: var(--font-size-body);
+            font-weight: 600; /* Semi-Bold */
+            text-transform: uppercase;
+            color: var(--color-text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .resource-description {
+            font-size: var(--font-size-body);
+            font-weight: 400; /* Regular */
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Includes Section */
+        .includes-block {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .includes-heading {
+            font-size: var(--font-size-body);
+            font-weight: 600; /* Semi-Bold */
+            text-transform: uppercase;
+            color: var(--color-text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        .includes-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .includes-item {
+            font-size: var(--font-size-body);
+            font-weight: 400; /* Regular */
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .includes-item::before {
+            content: "—";
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        /* Action Button */
+        .request-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 16px 24px;
+            background-color: var(--color-text-primary);
+            color: var(--color-surface);
+            border: 1px solid var(--color-text-primary);
+            font-family: var(--font-family);
+            font-size: var(--font-size-body);
+            font-weight: 600; /* Semi-Bold */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .request-btn:hover {
+            background-color: transparent;
+            color: var(--color-text-primary);
+        }
+
+        /* Custom Notification Toast */
+        .toast-message {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-text-primary);
+            color: var(--color-surface);
+            padding: 16px 24px;
+            font-size: var(--font-size-body);
+            font-weight: 400;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .toast-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV BAR -->
+    <header class="header">
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="archive.html">Archive</a></li>
+                <li><a href="resources.html">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BAR: COMMISSION CUSTOM GRAPHICS FOR YOUR CHURCH -->
+    <section class="commission-bar">
+        <div class="commission-content">
+            <h2 class="commission-title">COMMISSION CUSTOM GRAPHICS FOR YOUR CHURCH</h2>
+            <a href="contact.html" class="commission-btn">INQUIRE NOW</a>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-container">
+
+        <!-- BACK LINK -->
+        <a href="resources.html" class="back-link">&larr; BACK TO RESOURCES</a>
+
+        <!-- RESOURCE DETAIL GRID -->
+        <div class="resource-detail-grid">
+
+            <!-- SLIDESHOW CONTAINER -->
+            <div class="slideshow-container">
+                <div class="slideshow-viewport">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Slide 1" class="slide-img active">
+                    <img src="https://cdn.cosmos.so/ec34b08f-ee21-4c7d-b07a-3b95beb298b1?format=webp" alt="Slide 2" class="slide-img">
+                    <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=1200&q=80" alt="Slide 3" class="slide-img">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="Slide 4" class="slide-img">
+
+                    <button class="slide-nav slide-prev" onclick="changeSlide(-1)">&lsaquo;</button>
+                    <button class="slide-nav slide-next" onclick="changeSlide(1)">&rsaquo;</button>
+                </div>
+
+                <!-- THUMBNAILS -->
+                <div class="slideshow-thumbs">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80" alt="Thumb 1" class="thumb-item active" onclick="setSlide(0)">
+                    <img src="https://cdn.cosmos.so/ec34b08f-ee21-4c7d-b07a-3b95beb298b1?format=webp" alt="Thumb 2" class="thumb-item" onclick="setSlide(1)">
+                    <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=300&q=80" alt="Thumb 3" class="thumb-item" onclick="setSlide(2)">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80" alt="Thumb 4" class="thumb-item" onclick="setSlide(3)">
+                </div>
+            </div>
+
+            <!-- RESOURCE DESCRIPTION & SPECIFICATIONS -->
+            <div class="resource-info">
+                
+                <h1 class="resource-heading">TYPOGRAPHIC GRID SYSTEMS</h1>
+
+                <p class="resource-description">
+                    A comprehensive design kit engineered for modular grid structures, baseline alignment, and typographic hierarchy across physical print publications and modern web interfaces. Formatted specifically to streamline design workflows while maintaining structural precision.
+                </p>
+
+                <!-- WHAT THIS KIT INCLUDES -->
+                <div class="includes-block">
+                    <h2 class="includes-heading">THIS KIT INCLUDES</h2>
+                    <ul class="includes-list">
+                        <li class="includes-item">Editable Vector Grid Masterfiles (AI, EPS, SVG)</li>
+                        <li class="includes-item">16-Column Layout Blueprint Templates</li>
+                        <li class="includes-item">High-Resolution 4K Background Assets</li>
+                        <li class="includes-item">Typographic Scale & Baseline Guide (PDF)</li>
+                        <li class="includes-item">Commercial & Ministry Usage License</li>
+                    </ul>
+                </div>
+
+                <!-- REQUEST BUTTON -->
+                <button class="request-btn" onclick="requestKit()">REQUEST THIS KIT</button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-message" id="toast">
+        Your kit request has been initiated. Redirecting to contact page...
+    </div>
+
+    <script>
+        /* ==========================================================================
+           SLIDESHOW LOGIC
+           ========================================================================== */
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide-img');
+        const thumbs = document.querySelectorAll('.thumb-item');
+
+        function updateSlideshow() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlideIndex);
+            });
+            thumbs.forEach((thumb, idx) => {
+                thumb.classList.toggle('active', idx === currentSlideIndex);
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+            updateSlideshow();
+        }
+
+        function setSlide(index) {
+            currentSlideIndex = index;
+            updateSlideshow();
+        }
+
+        /* ==========================================================================
+           REQUEST KIT ACTION
+           ========================================================================== */
+        function requestKit() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+                window.location.href = 'contact.html';
+            }, 1800);
+        }
+    </script>
+</body>
+</html>
