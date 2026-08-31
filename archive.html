@@ -84,7 +84,7 @@
         .nav-container, .footer-container {
             max-width: var(--max-width);
             margin: 0 auto;
-            padding: 10px 20px;
+            padding: 6px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -93,7 +93,7 @@
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 32px;
+            gap: 24px;
             width: 100%;
             justify-content: space-between;
             margin: 0;
@@ -111,10 +111,11 @@
             color: var(--color-text-primary);
             text-transform: uppercase;
             font-weight: 600;
-            font-size: 0.8rem;
-            letter-spacing: 0.8px;
+            font-size: 0.7rem;
+            letter-spacing: 0.6px;
+            line-height: 1.2;
             transition: color var(--transition-speed);
-            text-align: justify;
+            text-align: center;
         }
 
         .nav-links a:hover {
@@ -124,10 +125,108 @@
         .footer-text {
             text-transform: uppercase;
             font-weight: 400;
-            font-size: var(--font-size-body);
-            letter-spacing: 1px;
+            font-size: 0.7rem;
+            letter-spacing: 0.6px;
+            line-height: 1.2;
             color: var(--color-text-primary);
             text-align: center;
+        }
+
+        .nav-toggle {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                position: relative;
+                padding: 6px 16px;
+            }
+
+            .nav-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 36px;
+                height: 30px;
+                background: transparent;
+                border: 1px solid var(--color-border);
+                cursor: pointer;
+                padding: 0;
+                margin-left: auto;
+                position: relative;
+                z-index: 101;
+            }
+
+            .nav-toggle span,
+            .nav-toggle::before,
+            .nav-toggle::after {
+                content: "";
+                position: absolute;
+                width: 18px;
+                height: 1px;
+                background: var(--color-text-primary);
+                transition: all var(--transition-speed);
+            }
+
+            .nav-toggle span {
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .nav-toggle::before {
+                top: 9px;
+            }
+
+            .nav-toggle::after {
+                bottom: 9px;
+            }
+
+            .nav-toggle.active span {
+                opacity: 0;
+            }
+
+            .nav-toggle.active::before {
+                top: 13px;
+                transform: rotate(45deg);
+            }
+
+            .nav-toggle.active::after {
+                bottom: 13px;
+                transform: rotate(-45deg);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                background-color: var(--color-surface);
+                border-top: 1px solid var(--color-border);
+                border-bottom: 1px solid var(--color-border);
+                z-index: 100;
+            }
+
+            .nav-container.nav-open .nav-links {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 10px 12px;
+                font-size: 0.7rem;
+                letter-spacing: 0.6px;
+                text-align: center;
+            }
         }
 
         /* ==========================================================================
@@ -308,6 +407,9 @@
     <!-- NAV BAR -->
     <header class="header">
         <nav class="nav-container">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+            </button>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
