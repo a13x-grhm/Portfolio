@@ -1,7 +1,78 @@
-<p>This website is under construction. Please check back later for updates.</p>
-    </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hedvig+Serif:ital@0;1&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-family: 'Open Sans', sans-serif;
+            --font-family-serif: 'Hedvig Serif', serif;
+            --font-size-body: 15px;
+            --color-bg: #f9f9f9;
+            --color-surface: #ffffff;
+            --color-text-primary: #111111;
+            --color-text-secondary: #555555;
+            --color-border: #e5e5e5;
+        }
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>&copy; 2024 Your Website Name. All rights reserved.</p>
-    </footer>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            font-family: var(--font-family);
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 700px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-serif);
+            letter-spacing: 0.02em;
+            margin: 0 0 16px;
+            font-weight: 400;
+        }
+
+        .hero-text,
+        .blog-title,
+        .pull-quote,
+        .sidebar-title,
+        .meta-value,
+        .timeline-year,
+        .section-heading,
+        .page-heading,
+        .modal-heading {
+            font-family: var(--font-family-serif);
+            font-weight: 400;
+        }
+
+        p {
+            margin: 0;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            font-size: var(--font-size-body);
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Portfolio</h1>
+        <p>This website is under construction. Please check back later for updates.</p>
+    </main>
+</body>
+</html>

@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio</title>
-    <!-- Open Sans Font -->
+    <!-- Google Fonts: Hedvig Serif + Open Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hedvig+Serif:ital@0;1&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     
     <style>
         /* ==========================================================================
@@ -16,7 +16,8 @@
         :root {
             /* Typography */
             --font-family: 'Open Sans', sans-serif;
-            --font-size-body: 16px;
+            --font-family-serif: 'Hedvig Serif', serif;
+            --font-size-body: 15px;
             --font-size-small: 13px;
             --font-size-h2: 24px;
 
@@ -55,6 +56,25 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-serif);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-text,
+        .blog-title,
+        .pull-quote,
+        .sidebar-title,
+        .meta-value,
+        .timeline-year,
+        .section-heading,
+        .page-heading,
+        .modal-heading {
+            font-family: var(--font-family-serif);
+            font-weight: 400;
         }
 
         /* ==========================================================================
@@ -110,7 +130,7 @@
             text-decoration: none;
             color: var(--color-text-primary);
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
             line-height: 1.2;
@@ -383,7 +403,8 @@
 
         .modal-heading {
             font-size: var(--font-size-h2);
-            font-weight: 600;
+            font-family: var(--font-family-serif);
+            font-weight: 400;
             margin-bottom: 6px;
         }
 
