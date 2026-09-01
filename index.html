@@ -4,13 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hedvig+Serif:ital@0;1&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --font-family: 'Open Sans', sans-serif;
-            --font-family-serif: 'Hedvig Serif', serif;
+        @font-face {
+            font-family: 'Helvetica Neue';
+            src: url('Fonts/Helvetica Neue 65 Medium.woff2') format('woff2'),
+                 url('Fonts/Helvetica Neue 65 Medium.woff') format('woff'),
+                 url('Fonts/Helvetica Neue 65 Medium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Helvetica Neue';
+            src: url('Fonts/Helvetica Neue Regular.woff2') format('woff2'),
+                 url('Fonts/Helvetica Neue Regular.woff') format('woff'),
+                 url('Fonts/Helvetica Neue Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Helvetica Neue';
+            src: url('Fonts/Helvetica Neue Thin.woff2') format('woff2'),
+                 url('Fonts/Helvetica Neue Thin.woff') format('woff'),
+                 url('Fonts/Helvetica Neue Thin.ttf') format('truetype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+
+            :root {
+            --font-family: 'Helvetica Neue', 'Inter', sans-serif;
+            --font-family-medium: 'Helvetica Neue', 'Inter', sans-serif;
+            --font-family-thin: 'Helvetica Neue', 'Inter', sans-serif;
+            --font-family-serif: var(--font-family-medium);
+
+
             --font-size-body: 15px;
             --color-bg: #f9f9f9;
             --color-surface: #ffffff;
@@ -42,7 +73,7 @@
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-family-serif);
+            font-family: var(--font-family-medium);
             letter-spacing: 0.02em;
             margin: 0 0 16px;
             font-weight: 400;
@@ -57,8 +88,8 @@
         .section-heading,
         .page-heading,
         .modal-heading {
-            font-family: var(--font-family-serif);
-            font-weight: 400;
+            font-family: var(--font-family-medium);
+            font-weight: 500;
         }
 
         p {
