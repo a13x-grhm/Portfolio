@@ -52,8 +52,8 @@
             /* Color Palette */
             --color-bg: #f9f9f9;
             --color-surface: #ffffff;
-            --color-text-primary: #111111;
-            --color-text-secondary: #555555;
+            --color-text-primary: #000000;
+            --color-text-secondary: #000000;
             --color-border: #e5e5e5;
             --color-accent: #111111;
 
@@ -700,6 +700,27 @@
                 window.location.href = 'contact.html';
             }, 1800);
         }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const navContainer = document.querySelector('.nav-container');
+            const navToggle = document.querySelector('.nav-toggle');
+
+            if (!navContainer || !navToggle) return;
+
+            navToggle.addEventListener('click', function () {
+                const isOpen = navContainer.classList.toggle('nav-open');
+                navToggle.classList.toggle('active', isOpen);
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            navContainer.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    navContainer.classList.remove('nav-open');
+                    navToggle.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        });
     </script>
 </body>
 </html>

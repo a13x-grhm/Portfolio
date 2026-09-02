@@ -53,8 +53,8 @@
             --color-bg: #ffffff;
             --color-hero-bg: #ffffff;
             --color-surface: #ffffff;
-            --color-text-primary: #111111;
-            --color-text-secondary: #555555;
+            --color-text-primary: #000000;
+            --color-text-secondary: #000000;
             --color-border: #ffffff;
             --color-overlay: rgba(0, 0, 0, 0.75);
 
@@ -106,7 +106,7 @@
 
         /* ==========================================================================
            3. FULLSCREEN HERO SECTION
-           Requirements: Pure white, left-aligned, 2 sentences, Helvetica Neue Medium, body size.
+           Requirements: Pure white, justified, uppercase, Helvetica Neue Medium, standard h1 size.
            ========================================================================== */
         .hero {
             width: 100%;
@@ -128,14 +128,39 @@
 
         .hero-text {
             font-family: var(--font-family-medium);
-            font-size: var(--font-size-body);
-            font-weight: 300; /* thin */
+            font-size: 2em;
+            font-weight: 500;
             color: var(--color-text-primary);
             text-align: justify;
+            text-transform: uppercase;
             width: 100%;
             max-width: none;
             line-height: 1.7;
             margin: 0;
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero {
+                padding: 0 28px;
+            }
+
+            .hero-text {
+                font-size: 1.75em;
+                line-height: 1.45;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 100svh;
+                height: auto;
+                padding: 32px 16px;
+            }
+
+            .hero-text {
+                font-size: 1.5em;
+                line-height: 1.35;
+            }
         }
 
         /* ==========================================================================
@@ -452,7 +477,7 @@
     <section class="hero">
         <div class="hero-container">
             <p class="hero-text">
-                Hi, I'm Alex. I’m a graphic designer who works with founders and organizations to build visuals that look incredible and are backed by strategy. Whether your brand’s edge is heritage, reputation, or industry disruption, I work alongside you to translate that strategy into a visual system that works.
+                Hi, I'm Alex, a graphic designer who works with founders and organizations to build visuals that look incredible and are backed by strategy. Whether your brand’s edge is heritage, reputation, or industry disruption, I work alongside you to translate that strategy into a visual system.
             </p>
         </div>
     </section>
@@ -617,6 +642,27 @@
                 closeModal();
             }
         }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const navContainer = document.querySelector('.nav-container');
+            const navToggle = document.querySelector('.nav-toggle');
+
+            if (!navContainer || !navToggle) return;
+
+            navToggle.addEventListener('click', function () {
+                const isOpen = navContainer.classList.toggle('nav-open');
+                navToggle.classList.toggle('active', isOpen);
+                navToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            navContainer.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    navContainer.classList.remove('nav-open');
+                    navToggle.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        });
     </script>
 </body>
 </html>
