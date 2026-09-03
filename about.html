@@ -6,6 +6,16 @@
     <title>About — Alexander Graham</title>
     <style>
         @font-face {
+            font-family: 'Helvetica Neue Condensed';
+            src: url('Fonts/HelveticaNeue Condensed Condensed Regular.woff2') format('woff2'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.woff') format('woff'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
             font-family: 'Helvetica Neue';
             src: url('Fonts/Helvetica Neue 65 Medium.woff2') format('woff2'),
                  url('Fonts/Helvetica Neue 65 Medium.woff') format('woff'),
@@ -48,10 +58,10 @@
 
             /* Color Palette */
             --color-ivory: #FFFFF8;
-            --color-cream: #F4F6F5;
+            --color-cream: #F3F2EE;
             --color-charcoal: #2B2B2B;
             --color-navy: #16324F;
-            --color-slate: #6B7785;
+            --color-slate: var(--color-cream);
             --color-bg: var(--color-ivory);
             --color-surface: var(--color-ivory);
             --color-text-primary: var(--color-charcoal);
@@ -149,7 +159,8 @@
             display: block;
             text-decoration: none;
             color: var(--color-text-primary);
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -172,8 +183,14 @@
             color: var(--color-ivory);
         }
 
+        .hero-article-img,
+        .article-image-grid img {
+            border-color: transparent;
+        }
+
         .footer-text {
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -324,7 +341,6 @@
             font-size: 28px;
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--color-text-primary);
             line-height: 1.3;
@@ -353,7 +369,7 @@
 
         .paragraph-text strong {
             color: var(--color-text-primary);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .pull-quote {
@@ -363,7 +379,6 @@
             font-size: 18px;
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--color-text-primary);
             line-height: 1.5;
@@ -409,7 +424,6 @@
             font-size: var(--font-size-body);
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             letter-spacing: 0.5px;
             border-bottom: 1px solid var(--color-border);
             padding-bottom: 10px;
@@ -477,7 +491,7 @@
             border: 1px solid var(--color-text-primary);
             font-family: var(--font-family);
             font-size: var(--font-size-small);
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1px;
             text-align: center;
@@ -488,6 +502,23 @@
         .contact-cta-btn:hover {
             background-color: transparent;
             color: var(--color-text-primary);
+        }
+        .header,
+        .footer,
+        .nav-links {
+            background-color: var(--color-cream);
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .blog-title,
+        .sidebar-title,
+        .page-heading {
+            color: var(--color-navy);
+        }
+
+        .sidebar-card {
+            background-color: var(--color-slate);
+            color: var(--color-ivory);
         }
     </style>
 </head>
@@ -602,7 +633,7 @@
 
     <footer class="footer">
         <div class="footer-container">
-            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+            <p class="footer-text">Alexander Graham All Rights Reserved</p>
         </div>
     </footer>
 

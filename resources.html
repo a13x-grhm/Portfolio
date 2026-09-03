@@ -6,6 +6,16 @@
     <title>Resources — Alexander Graham</title>
     <style>
         @font-face {
+            font-family: 'Helvetica Neue Condensed';
+            src: url('Fonts/HelveticaNeue Condensed Condensed Regular.woff2') format('woff2'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.woff') format('woff'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
             font-family: 'Helvetica Neue';
             src: url('Fonts/Helvetica Neue 65 Medium.woff2') format('woff2'),
                  url('Fonts/Helvetica Neue 65 Medium.woff') format('woff'),
@@ -51,10 +61,10 @@
 
             /* Color Palette */
             --color-ivory: #FFFFF8;
-            --color-cream: #F4F6F5;
+            --color-cream: #F3F2EE;
             --color-charcoal: #2B2B2B;
             --color-navy: #16324F;
-            --color-slate: #6B7785;
+            --color-slate: var(--color-cream);
             --color-bg: var(--color-ivory);
             --color-surface: var(--color-ivory);
             --color-text-primary: var(--color-charcoal);
@@ -158,7 +168,8 @@
             display: block;
             text-decoration: none;
             color: var(--color-text-primary);
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -183,7 +194,8 @@
         }
 
         .footer-text {
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -315,7 +327,6 @@
             font-size: var(--font-size-body);
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             color: var(--color-text-primary);
             letter-spacing: 0.5px;
             text-align: center;
@@ -353,7 +364,7 @@
 
         .resource-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 10px 20px rgba(43, 43, 43, 0.06);
         }
 
         .resource-thumb-wrapper {
@@ -386,8 +397,7 @@
 
         .resource-heading {
             font-size: var(--font-size-body);
-            font-weight: 600; /* Semi-Bold */
-            text-transform: uppercase;
+            font-weight: 500;
             color: var(--color-text-primary);
             letter-spacing: 0.5px;
         }
@@ -449,8 +459,7 @@
 
         .modal-title {
             font-size: var(--font-size-body);
-            font-weight: 600;
-            text-transform: uppercase;
+            font-weight: 500;
             margin-bottom: 10px;
         }
 
@@ -459,6 +468,38 @@
             font-weight: 400;
             color: var(--color-text-secondary);
             line-height: 1.7;
+        }
+        .header,
+        .footer,
+        .nav-links {
+            background-color: var(--color-cream);
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .page-heading,
+        .resource-heading {
+            color: var(--color-navy);
+        }
+
+        .resource-card,
+        .modal-content {
+            background-color: var(--color-slate);
+            color: var(--color-ivory);
+        }
+
+        .resource-card .resource-heading,
+        .modal-content .modal-title {
+            color: var(--color-navy);
+        }
+
+        .resource-card .resource-desc,
+        .modal-content .modal-desc {
+            color: var(--color-charcoal);
+        }
+
+        .resource-thumb,
+        .modal-img {
+            border-color: transparent;
         }
     </style>
 </head>
@@ -577,7 +618,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
-            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+            <p class="footer-text">Alexander Graham All Rights Reserved</p>
         </div>
     </footer>
 

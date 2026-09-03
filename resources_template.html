@@ -6,6 +6,16 @@
     <title>Resource Kit — Alexander Graham</title>
     <style>
         @font-face {
+            font-family: 'Helvetica Neue Condensed';
+            src: url('Fonts/HelveticaNeue Condensed Condensed Regular.woff2') format('woff2'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.woff') format('woff'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
             font-family: 'Helvetica Neue';
             src: url('Fonts/Helvetica Neue 65 Medium.woff2') format('woff2'),
                  url('Fonts/Helvetica Neue 65 Medium.woff') format('woff'),
@@ -51,10 +61,10 @@
 
             /* Color Palette */
             --color-ivory: #FFFFF8;
-            --color-cream: #F4F6F5;
+            --color-cream: #F3F2EE;
             --color-charcoal: #2B2B2B;
             --color-navy: #16324F;
-            --color-slate: #6B7785;
+            --color-slate: var(--color-cream);
             --color-bg: var(--color-ivory);
             --color-surface: var(--color-ivory);
             --color-text-primary: var(--color-charcoal);
@@ -157,7 +167,8 @@
             display: block;
             text-decoration: none;
             color: var(--color-text-primary);
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -180,8 +191,14 @@
             color: var(--color-ivory);
         }
 
+        .slide-img,
+        .thumb-item {
+            border-color: transparent;
+        }
+
         .footer-text {
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -315,7 +332,6 @@
             font-size: var(--font-size-body);
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--color-text-primary);
         }
@@ -324,7 +340,7 @@
             display: inline-block;
             text-decoration: none;
             font-size: var(--font-size-small);
-            font-weight: 600;
+            font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--color-text-primary);
@@ -424,7 +440,7 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(244, 246, 245, 0.9);
             color: var(--color-text-primary);
             border: 1px solid var(--color-border);
             width: 40px;
@@ -482,8 +498,7 @@
 
         .resource-heading {
             font-size: var(--font-size-body);
-            font-weight: 600; /* Semi-Bold */
-            text-transform: uppercase;
+            font-weight: 500;
             color: var(--color-text-primary);
             letter-spacing: 0.5px;
         }
@@ -506,8 +521,7 @@
 
         .includes-heading {
             font-size: var(--font-size-body);
-            font-weight: 600; /* Semi-Bold */
-            text-transform: uppercase;
+            font-weight: 500;
             color: var(--color-text-primary);
             letter-spacing: 0.5px;
         }
@@ -531,7 +545,7 @@
         .includes-item::before {
             content: "—";
             color: var(--color-text-primary);
-            font-weight: 600;
+            font-weight: 500;
         }
 
         /* Action Button */
@@ -544,8 +558,7 @@
             border: 1px solid var(--color-text-primary);
             font-family: var(--font-family);
             font-size: var(--font-size-body);
-            font-weight: 600; /* Semi-Bold */
-            text-transform: uppercase;
+            font-weight: 500;
             letter-spacing: 1px;
             text-align: center;
             cursor: pointer;
@@ -571,11 +584,29 @@
             font-size: var(--font-size-body);
             font-weight: 400;
             z-index: 1000;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 10px 25px rgba(43, 43, 43, 0.15);
         }
 
         .toast-message.active {
             display: block;
+        }
+        .header,
+        .footer,
+        .nav-links,
+        .commission-bar {
+            background-color: var(--color-cream);
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .resource-heading,
+        .includes-heading,
+        .commission-title {
+            color: var(--color-navy);
+        }
+
+        .slideshow-viewport {
+            background-color: var(--color-slate);
+            color: var(--color-ivory);
         }
     </style>
 </head>
@@ -668,7 +699,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
-            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+            <p class="footer-text">Alexander Graham All Rights Reserved</p>
         </div>
     </footer>
 

@@ -6,6 +6,16 @@
     <title>Home — Alexander Graham</title>
     <style>
         @font-face {
+            font-family: 'Helvetica Neue Condensed';
+            src: url('Fonts/HelveticaNeue Condensed Condensed Regular.woff2') format('woff2'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.woff') format('woff'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
             font-family: 'Helvetica Neue';
             src: url('Fonts/Helvetica Neue 65 Medium.woff2') format('woff2'),
                  url('Fonts/Helvetica Neue 65 Medium.woff') format('woff'),
@@ -51,10 +61,10 @@
 
             /* Color Palette */
             --color-ivory: #FFFFF8;
-            --color-cream: #F4F6F5;
+            --color-cream: #F3F2EE;
             --color-charcoal: #2B2B2B;
             --color-navy: #16324F;
-            --color-slate: #6B7785;
+            --color-slate: var(--color-cream);
             --color-bg: var(--color-ivory);
             --color-hero-bg: var(--color-ivory);
             --color-surface: var(--color-ivory);
@@ -221,7 +231,8 @@
             display: block;
             text-decoration: none;
             color: var(--color-text-primary);
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -244,8 +255,14 @@
             color: var(--color-ivory);
         }
 
+        .portfolio-thumb,
+        .modal-img {
+            border-color: transparent;
+        }
+
         .footer-text {
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -377,7 +394,6 @@
             font-size: var(--font-size-body);
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             color: var(--color-text-primary);
             letter-spacing: 0.5px;
             margin-bottom: 6px;
@@ -404,7 +420,7 @@
 
         .section-img:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 16px rgba(43, 43, 43, 0.08);
         }
 
         /* Grid Variation Helpers */
@@ -484,6 +500,23 @@
             max-height: 500px;
             object-fit: cover;
             display: block;
+        }
+        .header,
+        .footer,
+        .nav-links {
+            background-color: var(--color-cream);
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .hero-text,
+        .section-heading,
+        .page-heading {
+            color: var(--color-navy);
+        }
+
+        .modal-content {
+            background-color: var(--color-slate);
+            color: var(--color-ivory);
         }
     </style>
 </head>
@@ -626,7 +659,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
-            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+            <p class="footer-text">Alexander Graham All Rights Reserved</p>
         </div>
     </footer>
 

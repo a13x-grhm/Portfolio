@@ -6,6 +6,16 @@
     <title>Contact — Alexander Graham</title>
     <style>
         @font-face {
+            font-family: 'Helvetica Neue Condensed';
+            src: url('Fonts/HelveticaNeue Condensed Condensed Regular.woff2') format('woff2'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.woff') format('woff'),
+                 url('Fonts/HelveticaNeue Condensed Condensed Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
             font-family: 'Helvetica Neue';
             src: url('Fonts/Helvetica Neue 65 Medium.woff2') format('woff2'),
                  url('Fonts/Helvetica Neue 65 Medium.woff') format('woff'),
@@ -51,10 +61,10 @@
 
             /* Color Palette */
             --color-ivory: #FFFFF8;
-            --color-cream: #F4F6F5;
+            --color-cream: #F3F2EE;
             --color-charcoal: #2B2B2B;
             --color-navy: #16324F;
-            --color-slate: #6B7785;
+            --color-slate: var(--color-cream);
             --color-bg: var(--color-ivory);
             --color-surface: var(--color-ivory);
             --color-text-primary: var(--color-charcoal);
@@ -156,7 +166,8 @@
             display: block;
             text-decoration: none;
             color: var(--color-text-primary);
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -180,7 +191,8 @@
         }
 
         .footer-text {
-            text-transform: uppercase;
+            text-transform: none;
+            font-family: 'Helvetica Neue Condensed', sans-serif;
             font-weight: 400;
             font-size: 0.7rem;
             letter-spacing: 0.6px;
@@ -298,13 +310,14 @@
             display: flex;
             flex-direction: column;
             gap: 32px;
+            align-items: center;
+            text-align: center;
         }
 
         .page-heading {
             font-size: var(--font-size-body);
             font-family: var(--font-family-medium);
             font-weight: 500;
-            text-transform: uppercase;
             color: var(--color-text-primary);
             letter-spacing: 0.5px;
         }
@@ -315,6 +328,7 @@
             color: var(--color-text-secondary);
             max-width: 600px;
             line-height: 1.7;
+            margin: 0 auto;
         }
 
         /* Placeholder container for Zite Contact Form embed */
@@ -322,22 +336,36 @@
             width: 100%;
             max-width: 700px;
             min-height: 400px;
-            background-color: var(--color-surface);
-            border: 1px dashed var(--color-border);
-            border-radius: 4px;
-            padding: 40px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            margin-top: 10px;
+            margin: 0 auto;
         }
 
         .zite-placeholder-text {
             color: var(--color-text-secondary);
             font-size: var(--font-size-body);
             font-weight: 400;
+        }
+        .header,
+        .footer,
+        .nav-links {
+            background-color: var(--color-cream);
+        }
+
+        h1, h2, h3, h4, h5, h6,
+        .page-heading {
+            color: var(--color-navy);
+        }
+
+        .zite-form-wrapper {
+            color: var(--color-text-primary);
+        }
+
+        .zite-placeholder-text {
+            color: var(--color-text-primary);
         }
     </style>
 </head>
@@ -361,11 +389,6 @@
 
     <!-- MAIN CONTENT AREA -->
     <main class="main-container">
-        <h1 class="page-heading">CONTACT</h1>
-        
-        <p class="page-intro">
-            For project inquiries, collaboration requests, or general information, please use the contact form below.
-        </p>
 
         <!-- ZITE CONTACT FORM CONTAINER -->
         <div class="zite-form-wrapper" id="zite-form-container">
@@ -379,7 +402,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
-            <p class="footer-text">ALEXANDER GRAHAM ALL RIGHTS RESERVED</p>
+            <p class="footer-text">Alexander Graham All Rights Reserved</p>
         </div>
     </footer>
 
