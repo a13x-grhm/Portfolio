@@ -337,9 +337,8 @@
             font-size: var(--font-size-body);
             font-weight: 400;
             color: var(--color-text-secondary);
-            max-width: 640px;
             line-height: 1.7;
-            text-align: center;
+            text-align: left;
         }
 
         /* Larger Grid (320px minimum per tile vs 180px in archive) */
@@ -348,6 +347,61 @@
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: var(--gap-grid);
             width: 100%;
+        }
+
+        .resource-section {
+            width: 100%;
+        }
+
+        .resource-section + .resource-section {
+            margin-top: 20px;
+        }
+
+        .resource-section-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 0;
+            border: 0;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            background: transparent;
+            color: var(--color-navy);
+            cursor: pointer;
+            font: inherit;
+            text-align: left;
+        }
+
+        .resource-section-toggle:hover {
+            color: var(--color-charcoal);
+        }
+
+        .resource-section-title {
+            font-size: var(--font-size-h2);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .resource-section-icon {
+            flex: 0 0 auto;
+            font-size: 28px;
+            font-weight: 300;
+            line-height: 1;
+            transition: transform var(--transition-speed);
+        }
+
+        .resource-section-toggle[aria-expanded="true"] .resource-section-icon {
+            transform: rotate(45deg);
+        }
+
+        .resource-section-content {
+            padding-top: 28px;
+        }
+
+        .resource-section-content[hidden] {
+            display: none;
         }
 
         /* Resource Tile Card */
@@ -526,14 +580,20 @@
     <main class="main-container">
 
         <div class="page-header">
-            <h1 class="page-heading">Resources</h1>
+
             <p class="page-intro">
-                A curated selection of design tools, foundational reference guides, software frameworks, and visual studies.
+                Free brand kit templates for verified churches and ministries. Articles on implementation and frequently asked questions for current clients.
             </p>
         </div>
 
-        <!-- LARGER RESOURCES GRID (MINMAX 320PX) -->
-        <div class="resources-grid">
+        <!-- Add another resource section by duplicating this section and its cards. -->
+        <section class="resource-section">
+            <button class="resource-section-toggle" type="button" aria-expanded="false" aria-controls="church-resources">
+                <span class="resource-section-title">Resources for Churches and Ministries</span>
+                <span class="resource-section-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="resource-section-content" id="church-resources" hidden>
+                <div class="resources-grid">
 
             <!-- RESOURCE ITEM 1 -->
             <a href="blank.html" class="resource-card">
@@ -586,6 +646,17 @@
                     </p>
                 </div>
             </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="resource-section">
+            <button class="resource-section-toggle" type="button" aria-expanded="false" aria-controls="client-resources">
+                <span class="resource-section-title">Resources for Current Clients</span>
+                <span class="resource-section-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="resource-section-content" id="client-resources" hidden>
+                <div class="resources-grid">
 
             <!-- RESOURCE ITEM 5 -->
             <a href="blank.html" class="resource-card">
@@ -613,7 +684,9 @@
                 </div>
             </a>
 
-        </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- FOOTER -->
@@ -641,6 +714,24 @@
                     navContainer.classList.remove('nav-open');
                     navToggle.classList.remove('active');
                     navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.querySelectorAll('.resource-section-toggle').forEach(function (toggle) {
+                toggle.addEventListener('click', function () {
+                    const content = document.getElementById(toggle.getAttribute('aria-controls'));
+                    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+                    document.querySelectorAll('.resource-section-toggle').forEach(function (otherToggle) {
+                        const otherContent = document.getElementById(otherToggle.getAttribute('aria-controls'));
+                        otherToggle.setAttribute('aria-expanded', 'false');
+                        if (otherContent) otherContent.hidden = true;
+                    });
+
+                    if (!isOpen && content) {
+                        toggle.setAttribute('aria-expanded', 'true');
+                        content.hidden = false;
+                    }
                 });
             });
         });
