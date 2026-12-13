@@ -1,7 +1,8 @@
 /* Alex Graham (CRTV) — site styles. Rules live in /design-log. */
-:root{color-scheme:light;--paper:#fff;--ink:#111;--muted:#767676;--hair:#eee;--fline:#ccc;--hover:#f3f1ec;--err:#b3261e;--panel:#efe9dc;--scrim:rgba(17,17,17,.25);--wm:clamp(54px,8.4vw,100px)}
+:root{color-scheme:light;--paper:#fff;--ink:#111;--muted:#767676;--hair:#eee;--fline:#ccc;--hover:#f3f1ec;--err:#b3261e;--panel:#efe9dc;--scrim:rgba(17,17,17,.25);--wm:clamp(27px,4.2vw,50px);--hbw:clamp(38px,4.2vw,56px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
+html{scroll-padding-top:72px}
 body{font:11px/1.7 Arial,Helvetica,sans-serif;letter-spacing:.03em;text-transform:uppercase;overflow-x:clip}
 a{color:inherit;text-decoration:none}a:hover,a.on,.u{text-decoration:underline}
 button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -17,17 +18,28 @@ img{max-width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* header */
-.hd{position:absolute;left:0;top:0;display:flex;align-items:flex-start;padding:16px 20px;z-index:3}
-.hb{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:22px;height:22px;margin:-4px 16px 0 0}
-.hb i{width:22px;height:1px;background:currentColor;display:block;transition:transform .2s}
-.hb[aria-expanded="true"] i:first-child{transform:translateY(3px) rotate(45deg)}.hb[aria-expanded="true"] i:last-child{transform:translateY(-3px) rotate(-45deg)}
-.wb{display:inline-block;white-space:nowrap;vertical-align:top;overflow:hidden;padding-right:2px;width:calc(var(--wm)*3.2)}
-.ws{display:inline-block;font-family:"Arial Medium","ArialMT-Medium",Arial,Helvetica,sans-serif;font-weight:500;font-size:var(--wm);line-height:.78;letter-spacing:-.045em;transform:scaleX(.5);transform-origin:0 0;-webkit-text-stroke:.01em currentColor}
-.cr{display:inline-block;font-size:.2em;line-height:1;vertical-align:top;margin-left:.22em;letter-spacing:0}
+.hd{position:fixed;left:0;top:0;z-index:8;display:flex;align-items:flex-start;padding:18px 20px 16px calc(20px + var(--hbw) + 18px);pointer-events:none}
+.hd>a{position:relative;z-index:3;pointer-events:auto;transition:color .15s}
+.hb{pointer-events:auto}.hb::before{content:"";position:absolute;inset:-12px -12px -12px -14px}
+.hd>a[data-tone="light"]{color:#fff}.hd>a[data-tone="blend"]{color:#fff;mix-blend-mode:difference}
+/* hamburger: pinned top-left on every page. site.js sets data-tone from what is underneath: black on light, white on dark, blended over photos */
+.hb{position:fixed;top:var(--hbt,12px);left:20px;z-index:4;display:flex;flex-direction:column;justify-content:center;gap:10px;width:var(--hbw);height:40px;padding:0;margin:0;background:none;border:0;color:var(--ink);cursor:pointer;transition:color .15s}
+.hb[data-tone="light"]{color:#fff}.hb[data-tone="blend"]{color:#fff;mix-blend-mode:difference}
+.hb i{position:absolute;left:0;top:var(--hb1,14px);width:100%;height:0;border-top:var(--hl,1px) solid currentColor;display:block;transition:transform .2s}.hb i:last-child{top:var(--hb2,25px)}
+.hb[aria-expanded="true"] i:first-child{transform:translateY(calc((var(--hb2,25px) - var(--hb1,14px)) / 2)) rotate(45deg)}.hb[aria-expanded="true"] i:last-child{transform:translateY(calc((var(--hb1,14px) - var(--hb2,25px)) / 2)) rotate(-45deg)}
+.hb:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+/* top links: pinned top-right on every page, same tone logic as the hamburger */
+.tn{position:fixed;top:12px;right:20px;z-index:7;display:flex;align-items:center;gap:22px;height:40px;color:var(--ink);transition:color .15s}
+.tn a{padding:10px 0;white-space:nowrap}.tn a[aria-current="page"]{text-decoration:underline}
+.tn[data-tone="light"]{color:#fff}.tn[data-tone="blend"]{color:#fff;mix-blend-mode:difference}
+.tn a:focus-visible{outline:1px dotted currentColor}
+@media (max-width:640px){.tn{flex-direction:column;align-items:flex-end;gap:0;height:auto;top:14px;text-align:right}.tn a{padding:2px 0;line-height:1.45}.tn a span{display:block}.tn{font-size:10px}.hd{padding-left:calc(20px + var(--hbw) + 14px)}}
+.wb{display:inline-block;white-space:nowrap;vertical-align:top;padding-right:2px;width:calc(var(--wm)*2.6)}
+.ws{display:inline-block;font-family:"Arial Medium","ArialMT-Medium",Arial,Helvetica,sans-serif;font-weight:500;font-size:var(--wm);line-height:.78;letter-spacing:-.045em;transform:scaleX(.5) scaleY(var(--sy,1));transform-origin:0 0;-webkit-text-stroke:.01em currentColor;will-change:transform}
 .pt{height:calc(var(--wm)*.78 + 64px)}
 
 /* menu */
-.mn{position:fixed;inset:0;background:var(--paper);z-index:2;overflow:auto;padding:calc(var(--wm)*.78 + 70px) 40px 40px 58px;line-height:2.1}
+.mn{position:fixed;inset:0;background:var(--paper);z-index:2;overflow:auto;padding:calc(var(--wm)*.78 + 70px) 40px 40px calc(20px + var(--hbw) + 18px);line-height:2.1}
 .mn[hidden]{display:none}
 .mg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
 .sub2{display:grid;grid-template-columns:repeat(2,max-content);gap:0 56px;padding-left:22px}
@@ -50,6 +62,22 @@ a:hover .cap,a:hover .cap2{text-decoration:underline}
 /* campaign hero */
 .hero{position:relative;height:clamp(520px,58vw,760px);aspect-ratio:auto}
 .hero .corner{position:absolute;right:20px;bottom:22px}
+/* home hero slideshow: the ground and the line stay; the graphic crossfades. The line under the frame
+   is the progress bar: one segment per slide, the current one fills with an ease-in-out over 5s. */
+.hs .sl{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.hs .sl.on{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+.hbar{position:absolute;left:50%;top:88%;width:30%;height:0;display:flex;z-index:1}
+.hbar button{position:relative;flex:1;height:0;padding:0;background:none;border:0;border-top:var(--hl,1px) solid rgba(27,27,27,.3);cursor:pointer}
+.hbar button::before{content:"";position:absolute;inset:-12px 0}
+.hbar b{position:absolute;left:0;right:0;top:calc(var(--hl,1px) * -1);height:0;border-top:var(--hl,1px) solid var(--ink);transform:scaleX(0);transform-origin:left center}
+.hbar .done b{transform:scaleX(1)}
+.hbar .run b{animation:hsfill 5s cubic-bezier(.65,0,.35,1) forwards}
+.hbar.reset b{transform:scaleX(0);transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.hs.paused .hbar .run b{animation-play-state:paused}
+.hbar button:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+@keyframes hsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hsc{position:absolute;left:20px;bottom:22px;display:flex;gap:18px;align-items:baseline;z-index:1}
+.hs .corner{z-index:1}
 
 /* split panel */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -77,7 +105,7 @@ a:hover .cap,a:hover .cap2{text-decoration:underline}
 
 /* detail */
 .pd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;padding-right:20px;align-items:start}
-.pd .panel{position:sticky;top:12px;display:grid;gap:14px;line-height:1.6;padding-top:6px}
+.pd .panel{position:sticky;top:72px;display:grid;gap:14px;line-height:1.6;padding-top:6px}
 .sz{border-top:1px solid var(--ink)}.sz div{padding:8px 0;border-bottom:1px solid var(--hair)}
 details{border-bottom:1px solid var(--hair);padding:9px 0}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}
@@ -124,3 +152,67 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px dott
  .fo a,.fo button,.fl button,.vw button{padding:4px 0}.vw [data-v="1"]{display:inline}.vw [data-v="4"],.vw [data-v="6"]{display:none}
  .nl{align-items:flex-end;padding:0}.nlb{width:100%;padding:34px 20px 24px}.nls{font-size:15px}
 }
+/* blur orb: a soft lens of gaussian blur that trails the cursor (mouse and trackpad only) */
+.orb{position:fixed;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;pointer-events:none;z-index:3;opacity:0;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-mask-image:radial-gradient(circle,#000 42%,transparent 70%);mask-image:radial-gradient(circle,#000 42%,transparent 70%);
+  transition:opacity .35s,width .3s cubic-bezier(.65,0,.35,1),height .3s cubic-bezier(.65,0,.35,1),margin .3s cubic-bezier(.65,0,.35,1);will-change:transform}
+.orb.on{opacity:1}
+.orb.sm{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media (hover:none),(pointer:coarse){.orb{display:none}}
+[hidden]{display:none!important}
+/* archive wall: the whole archive as an endless canvas you drag around, edge to edge */
+.wall{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+body.walling .wall{position:fixed;inset:0;z-index:0}
+body.walling .pt,body.walling .fo{display:none}
+.wall.drag{cursor:grabbing}.wall.drag .wi{pointer-events:none}
+.wall:focus-visible{box-shadow:inset 0 0 0 1px var(--ink)}
+.wl{position:absolute;left:0;top:0;will-change:transform}
+.wi{position:absolute;display:block;transition:opacity .3s,transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%}
+@media (hover:hover){.wi:hover{transform:scale(1.06);z-index:1}}
+.wi .t{aspect-ratio:auto!important;height:100%;width:100%}
+.wi.dim{opacity:.1;pointer-events:none}
+.wtip{position:absolute;z-index:2;pointer-events:none;line-height:1.4;display:flex;justify-content:space-between;gap:10px;visibility:hidden}
+.wtip.on{visibility:visible}
+.wtip>span{display:block;overflow:hidden;white-space:nowrap}.wtip>span:first-child{min-width:0;text-overflow:ellipsis}.wtip>span:last-child{flex:none}
+.wtip i{font-style:normal;display:inline-block;white-space:pre;transform:translateY(110%);transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n) * 14ms)}
+.wtip.on i{transform:none}
+body.walling #empty{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;margin:0;padding:0;white-space:nowrap}
+/* filters: a link at the top right that fans the options out in a quarter circle, over a blur that fades out from the corner */
+.flc{position:fixed;right:20px;top:56px;z-index:7;transition:color .15s}
+@media (max-width:640px){.flc{top:88px}}
+.flc button{padding:6px 0}
+.flc[data-tone="light"]{color:#fff}.flc[data-tone="blend"]{color:#fff;mix-blend-mode:difference}
+#fbtn[aria-expanded="true"],#fbtn.on{text-decoration:underline}
+.flc button:focus-visible,.fi:focus-visible{outline:none;text-decoration:underline dotted;text-underline-offset:3px}
+.fan{position:fixed;inset:0;z-index:6;pointer-events:none}
+.fblur{position:absolute;right:0;top:0;width:min(62vw,760px);height:min(70vh,640px);opacity:0;transition:opacity .45s;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:radial-gradient(farthest-side at 100% 0,#000 0,#000 40%,transparent 100%);mask-image:radial-gradient(farthest-side at 100% 0,#000 0,#000 40%,transparent 100%)}
+@media (max-width:640px){.fblur{width:100vw;height:62vh}}
+.fi{position:absolute;left:var(--ox);top:var(--oy);white-space:nowrap;padding:6px 0;opacity:0;pointer-events:auto;transform:translate(-100%,0);
+  transition:transform .55s cubic-bezier(.2,.85,.25,1) var(--d,0s),opacity .3s var(--d,0s),color .2s}
+.fi[aria-pressed="true"]{text-decoration:underline}
+.fi[data-tone="light"]{color:#fff}.fi[data-tone="blend"]{color:#fff;mix-blend-mode:difference}
+.fan.open .fblur{opacity:1}
+.fan.open .fi{opacity:1;transform:translate(calc(var(--x) - 100%),var(--y))}
+@media (prefers-reduced-motion:reduce){.fi,.fblur{transition:none}}
+/* linked images */
+.il{display:block}.hlk{position:absolute;inset:0;display:block}
+.lbx{display:block;width:100%;padding:0;cursor:zoom-in}
+/* menu and popup arrive softly */
+@keyframes soft-in{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+.mn:not([hidden]){animation:soft-in .4s cubic-bezier(.2,.8,.2,1)}
+.nl:not([hidden]){animation:fade-in .3s ease both}.nl:not([hidden]) .nlb{animation:soft-in .45s cubic-bezier(.2,.8,.2,1) both}
+/* full-screen image viewer over a blur */
+.lbv{position:fixed;inset:0;z-index:40;display:grid;place-items:center}
+.lbb{position:absolute;inset:0;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:fade-in .35s ease both}
+.lbi{position:relative;width:min(88vw,calc(84vh * var(--ar,1)));animation:soft-in .45s cubic-bezier(.2,.8,.2,1) both}
+.lbi .t{aspect-ratio:var(--arr,4/5)!important;width:100%}
+.lbc{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between}
+.lbc button{padding:6px 0}.lbc button:hover{text-decoration:underline}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+/* page transition: on a link, the page's pieces drop off the bottom of the screen like they lost their footing;
+   the next page's pieces settle in from just above. JS does the motion; this only hides the next page until it starts. */
+html.pt-enter main,html.pt-enter .fo{opacity:0}
+
