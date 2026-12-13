@@ -31,7 +31,6 @@ ART = {
  'i-creatives':(C, R(12,12,50,40,K)+R(38,58,50,30,P)),
  'i-church':(Y, R(14,20,20,60,P,AR)+R(40,14,20,66,O,AR)+R(66,20,20,60,P,AR)),
  # wide heroes
- 'h-home':(O, R(50,22,30,62,B)+R(60,44,14,'auto',C,CI+';aspect-ratio:1')+R(50,88,30,0.3,K)),
  'h-hospitality':(B, R(46,10,40,72,C,CI+';height:auto;aspect-ratio:1')+R(56,24,20,36,P,CI+';height:auto;aspect-ratio:1')),
  'h-retail':(S, R(52,24,26,66,B,'border-radius:40% 40% 8px 8px')+R(58,14,14,12,B)+R(30,58,14,32,K,'border-radius:40% 40% 6px 6px')),
  'h-local':(P, R(50,16,34,84,O,AR)+R(60,52,14,48,K,AR)),
@@ -92,3 +91,13 @@ PROJECTS = [  # key, name, service, industry, year, art
 ]
 PJ = {p[0]:p for p in PROJECTS}
 FEATURED = ['ember','northform','halcyon','winter','oka']
+# Home hero slideshow. The background and the line stay put; only the graphic inside the frame
+# (left 50%, top 22%, 30% wide, 62% tall) changes. Each entry: (graphic, featured project).
+HERO_BG = O
+HERO_SLIDES = [
+ (R(50,22,30,62,B)+R(60,44,14,'auto',C,CI+';aspect-ratio:1'), 'ember'),
+ (R(50,22,30,62,P)+R(57,42,16,22,O), 'northform'),
+ (R(50,22,30,62,P,'border-radius:999px 999px 4px 4px')+R(57,40,16,34,C,AR), 'halcyon'),
+ (R(50,22,30,62,Y)+R(58,34,14,'auto',P,CI+';aspect-ratio:1'), 'winter'),
+ (R(50,22,30,62,B,AR)+R(57,52,16,32,K,AR), 'oka'),
+]

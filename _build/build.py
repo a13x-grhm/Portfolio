@@ -18,6 +18,7 @@ def shell(title, desc, p, body, nopopup=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<script>try{{var d=document.documentElement;d.dataset.pt="d";if(sessionStorage.getItem("ag-pt-go")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{d.classList.add("pt-enter");}}sessionStorage.removeItem("ag-pt-go")}}catch(e){{}}</script>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -27,8 +28,9 @@ def shell(title, desc, p, body, nopopup=False):
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd">
 <button class="hb" id="hb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-<a href="{p or './'}" aria-label="Alex Graham (CRTV), home"><span class="wb"><span class="ws">Alex Graham<span class="cr">(CRTV)</span></span></span></a>
+<a href="{p or './'}" aria-label="Alex Graham, home" id="wm"><span class="wb"><span class="ws">Alex Graham</span></span></a>
 </header>
+<nav class="tn" id="tn" aria-label="Main"><a href="{p}featured/">Featured</a><a href="{p}archive/">Archive</a><a href="{p}about/"><span>Contact /</span> <span>About</span></a></nav>
 <nav class="mn" id="menu" hidden aria-label="Site">
 <div class="mg">
 <div class="g"><a href="{p}solutions/">Solutions</a><div class="sub2"><div>{ind_links(p)}</div><div>{svc_links(p)}</div></div></div>
@@ -51,6 +53,8 @@ def shell(title, desc, p, body, nopopup=False):
 <div class="err" id="nerr" role="alert"></div><button class="btn" type="submit">Yes, email me</button></form>
 <p class="ok" id="nok" hidden></p>
 </div></div>
+<div class="lbv" id="lbv" hidden role="dialog" aria-modal="true" aria-label="Image"><div class="lbb" id="lbb"></div><div class="lbi" id="lbi"></div><div class="lbc"><button type="button" id="lbp">Previous</button><button type="button" id="lbn">Next</button><button type="button" id="lbx">Close</button></div></div>
+<div class="orb" id="orb" aria-hidden="true"></div>
 <script src="{p}assets/site.js"></script>
 </body>
 </html>
@@ -63,13 +67,30 @@ def tile(pk, p, cls=''):
     k,n,s,i,y,a = PJ[pk]
     return f'<a href="{p}solutions/{s}.html">{art(a, cls, n)}<span class="cap">{n}<span class="mu">{SV[s]["name"]} — {y}</span></span></a>'
 
-def heroart(key, label):
+def lbx(html, label):
+    return f'<button type="button" class="lbx" aria-label="View {label} larger">{html}</button>'
+
+def heroart(key, label, href=''):
     bg, inner = ART[key]
-    return f'<section class="hero" style="background:{bg}"><span class="t" style="position:absolute;inset:0;aspect-ratio:auto;background:{bg}" role="img" aria-label="{label}">{inner}</span>'
+    img = f'<span class="t" style="position:absolute;inset:0;aspect-ratio:auto;background:{bg}" role="img" aria-label="{label}">{inner}</span>'
+    if href: img = f'<a class="hlk" href="{href}" aria-label="{label}: see the work">{img}</a>'
+    return f'<section class="hero" style="background:{bg}">{img}'
+
+def heroslides():
+    n_ = len(HERO_SLIDES); sl = []; seg = []
+    for i, (g, pk) in enumerate(HERO_SLIDES):
+        k, n, sv, ind, y, _ = PJ[pk]
+        sl.append(f'<a class="sl{" on" if i == 0 else ""}" href="solutions/{sv}.html" data-name="{n}" aria-roledescription="slide" aria-label="{i+1} of {n_}: {n}"{"" if i == 0 else " tabindex=\"-1\""}><span class="t" style="position:absolute;inset:0;aspect-ratio:auto;background:transparent" role="img" aria-label="{n}">{g}</span></a>')
+        seg.append(f'<button type="button" aria-label="Show slide {i+1}: {n}"><b></b></button>')
+    first = PJ[HERO_SLIDES[0][1]][1]
+    return (f'<section class="hero hs" id="hs" style="background:{HERO_BG}" aria-roledescription="carousel" aria-label="Featured work">' + ''.join(sl) +
+            f'<div class="hbar" id="hbar">{"".join(seg)}</div>'
+            f'<div class="hsc"><span id="hsname">{first}</span><span id="hsn">1 / {n_}</span></div>'
+            '<a class="corner" href="featured/">Featured work</a></section>')
 
 # home
-home = f'''{heroart("h-home","Campaign image")}<a class="corner" href="featured/">Featured work</a></section>
-<section class="split">{art("split","r45","Studio image")}<div class="tx"><h1 class="disp">Why you need a graphic designer</h1>
+home = f'''{heroslides()}
+<section class="split"><a class="il" href="about/">{art("split","r45","Studio image")}</a><div class="tx"><h1 class="disp" style="max-width:18ch">I’m Alex — a graphic designer making studio-level creative accessible to businesses.</h1>
 <div class="lines"><p>People decide in seconds whether you look worth their time.</p><p>One clear look across menu, site, packaging and feed reads as established.</p><p>Clear design sells quietly. You run the business, I make it look the part.</p><a class="u" href="solutions/">See solutions</a></div></div></section>
 <section class="grid g2" style="margin-top:2px"><a href="featured/" style="position:relative;display:block">{art("tile-featured","r45","Featured work")}<span style="position:absolute;left:14px;bottom:14px">Featured</span></a><a href="archive/" style="position:relative;display:block">{art("tile-archive","r45","Archive")}<span style="position:absolute;left:14px;bottom:14px">Archive</span></a></section>'''
 write('index.html', shell('Alex Graham (CRTV) — Graphic design', 'Graphic design for restaurants, shops, local businesses, churches and creatives: branding, web design, print, packaging and campaigns.', '', home))
@@ -86,7 +107,7 @@ write('solutions/index.html', shell('Solutions — Alex Graham (CRTV)', 'Design 
 
 for ind in INDUSTRIES:
     work = [pr for pr in PROJECTS if pr[3]==ind['key']][:3]
-    body = f'''{heroart("h-"+ind["key"], ind["short"]+" campaign image")}</section>
+    body = f'''{heroart("h-"+ind["key"], ind["short"]+" campaign image", "../archive/#industry-"+ind["key"])}</section>
 <nav class="row m" style="padding-top:16px" aria-label="Industries">{''.join(f'<a href="{i["key"]}.html"' + (' class="on" aria-current="page"' if i is ind else '') + f'>{i["name"]}</a>' for i in INDUSTRIES)}</nav>
 <section class="band"><h1 class="disp">{ind["statement"]}</h1><div class="lines">{''.join(f"<p>{l}</p>" for l in ind["lines"])}<a class="u" href="../about/#contact">Start a project</a></div></section>
 <section class="grid g3">{''.join(tile(pr[0], p) for pr in work)}</section>
@@ -98,13 +119,13 @@ for s in SERVICES:
     others = [o for o in SERVICES if o is not s]
     body = f'''<div class="pt"></div>
 <nav class="row m" style="padding-bottom:16px" aria-label="Services">{''.join(f'<a href="{o["key"]}.html"' + (' class="on" aria-current="page"' if o is s else '') + f'>{o["name"]}</a>' for o in SERVICES)}</nav>
-<section class="pd"><div class="grid">{art(a,"r45",n)}{art("popup" if a!="popup" else "lune","r45",n+" detail")}</div>
+<section class="pd"><div class="grid">{lbx(art(a,"r45",n), n)}{lbx(art("popup" if a!="popup" else "lune","r45",n+" detail"), n+" detail")}</div>
 <div class="panel"><div><h1 class="prod" style="margin:0;font-weight:400">{s["name"]}</h1><div class="mu">{n} · {IND[i]["name"]}</div></div>
 <div>{s["time"]}</div><p style="margin:0">{s["copy"]}</p>
 <div class="sz">{''.join(f"<div>{d}</div>" for d in s["deliverables"])}</div>
 <a class="btn" href="../about/#service-{s["key"]}">Start a project</a>
 <div><details><summary>Brief</summary><p>{s["brief"]}</p></details><details><summary>Process</summary><p>{PROCESS}</p></details><details><summary>Delivered</summary><p>{" · ".join(s["deliverables"])}</p></details></div></div></section>
-<section class="sec">{art(a,"r167",n+" wide")}</section>
+<section class="sec">{lbx(art(a,"r167",n+" wide"), n+" wide")}</section>
 <section class="sec"><p class="m" style="margin:0 0 12px">You may also like</p><div class="grid g4">{''.join(f'<a href="{o["key"]}.html">{art(PJ[o["project"]][5],"",PJ[o["project"]][1])}<span class="cap">{o["name"]}<span class="mu">{PJ[o["project"]][1]}</span></span></a>' for o in others)}</div></section>'''
     write(f'solutions/{s["key"]}.html', shell(f'{s["name"]} — Alex Graham (CRTV)', s['copy'], p, body))
 
@@ -112,23 +133,27 @@ def fcap(pk):
     k,n,s,i,y,a = PJ[pk]; return f'<div class="lbcap"><a href="../solutions/{s}.html">{n}</a><span class="mu" style="display:block">{IND[i]["name"]}</span><span class="mu" style="display:block">{SV[s]["name"]} — {y}</span></div>'
 f = FEATURED
 feat = f'''<div class="pt"></div><h1 class="skip">Featured</h1>
-<section class="lb1"><div>{art(PJ[f[0]][5],"r43",PJ[f[0]][1])}</div><div class="fc">{fcap(f[0])}</div></section>
-<section class="lb2"><div>{art(PJ[f[1]][5],"r45",PJ[f[1]][1])}{fcap(f[1])}</div><div>{art(PJ[f[2]][5],"r45",PJ[f[2]][1])}{fcap(f[2])}</div></section>
-<section class="m" style="padding-top:40px">{art(PJ[f[3]][5],"r167",PJ[f[3]][1])}{fcap(f[3])}</section>
-<section class="lb1 rev"><div class="fc">{fcap(f[4])}</div><div>{art(PJ[f[4]][5],"r32",PJ[f[4]][1])}</div></section>
+<section class="lb1"><div><a class="il" href="../solutions/{PJ[f[0]][2]}.html">{art(PJ[f[0]][5],"r43",PJ[f[0]][1])}</a></div><div class="fc">{fcap(f[0])}</div></section>
+<section class="lb2"><div><a class="il" href="../solutions/{PJ[f[1]][2]}.html">{art(PJ[f[1]][5],"r45",PJ[f[1]][1])}</a>{fcap(f[1])}</div><div><a class="il" href="../solutions/{PJ[f[2]][2]}.html">{art(PJ[f[2]][5],"r45",PJ[f[2]][1])}</a>{fcap(f[2])}</div></section>
+<section class="m" style="padding-top:40px"><a class="il" href="../solutions/{PJ[f[3]][2]}.html">{art(PJ[f[3]][5],"r167",PJ[f[3]][1])}</a>{fcap(f[3])}</section>
+<section class="lb1 rev"><div class="fc">{fcap(f[4])}</div><div><a class="il" href="../solutions/{PJ[f[4]][2]}.html">{art(PJ[f[4]][5],"r32",PJ[f[4]][1])}</a></div></section>
 <p class="m" style="padding-top:36px"><a class="u" href="../archive/">See every project in the archive</a></p>'''
 write('featured/index.html', shell('Featured — Alex Graham (CRTV)', 'Five projects, start to finish.', '../', feat))
 
+SVS = {'seasonal-branding':'Seasonal', 'branding':'Branding', 'web-design':'Web', 'print-packaging':'Print', 'marketing':'Marketing'}
+INS = {'hospitality':'Food &amp; drink', 'retail':'Retail', 'local':'Local', 'creatives':'Creatives', 'church':'Church'}
 arch = f'''<div class="pt"></div><h1 class="skip">Archive</h1>
-<div class="fl" role="group" aria-label="Filter by service"><button type="button" data-fs="">All</button>{''.join(f'<button type="button" data-fs="{s["key"]}">{s["name"]}</button>' for s in SERVICES)}</div>
-<div class="fl" role="group" aria-label="Filter by industry"><button type="button" data-fi="">All</button>{''.join(f'<button type="button" data-fi="{i["key"]}">{i["name"]}</button>' for i in INDUSTRIES)}</div>
-<div class="ctl"><span id="ct" aria-live="polite">{len(PROJECTS)} projects</span><div class="vw"><span class="mu">View</span><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="4">4</button><button type="button" data-v="6">6</button></div></div>
-<div id="ag" class="grid g4">{''.join(f'<a href="../solutions/{s}.html" data-s="{s}" data-i="{i}">{art(a,"",n)}<span class="cap">{n}<span class="mu">{SV[s]["name"]} — {y}</span></span></a>' for k,n,s,i,y,a in PROJECTS)}</div>
+<div class="flc" id="fc"><button type="button" id="fbtn" aria-expanded="false" aria-controls="fan">Filters</button><span id="ct" class="skip" aria-live="polite">{len(PROJECTS)} projects</span></div>
+<div class="fan" id="fan" hidden><div class="fblur" aria-hidden="true"></div>
+<div role="group" aria-label="Filter by service"><button type="button" class="fi" data-ring="0" data-fs="">All services</button>{''.join(f'<button type="button" class="fi" data-ring="0" data-fs="{s["key"]}">{SVS[s["key"]]}</button>' for s in SERVICES)}</div>
+<div role="group" aria-label="Filter by industry"><button type="button" class="fi" data-ring="1" data-fi="">All industries</button>{''.join(f'<button type="button" class="fi" data-ring="1" data-fi="{i["key"]}">{INS[i["key"]]}</button>' for i in INDUSTRIES)}</div></div>
+<div id="ag" class="grid g4" hidden>{''.join(f'<a href="../solutions/{s}.html" data-s="{s}" data-i="{i}">{art(a,"",n)}<span class="cap">{n}<span class="mu">{SV[s]["name"]} — {y}</span></span></a>' for k,n,s,i,y,a in PROJECTS)}</div>
+<div id="wall" class="wall" tabindex="0" role="region" aria-label="Archive wall: drag, scroll or use the arrow keys to move around"><div class="wl" id="wl"></div><div class="wtip" id="wtip" hidden></div></div>
 <p class="m" id="empty" hidden>No projects match. <button type="button" class="u" id="clear">Clear filters</button></p>'''
 write('archive/index.html', shell('Archive — Alex Graham (CRTV)', 'Every project, sorted by service or industry.', '../', arch))
 
 about = f'''<div class="pt"></div>
-<section class="info">{art("portrait","","Portrait of Alex Graham")}<div style="display:grid;gap:14px;align-content:start;line-height:1.7"><h1 class="ttl">My story</h1>
+<section class="info"><a class="il" href="#contact">{art("portrait","","Portrait of Alex Graham")}</a><div style="display:grid;gap:14px;align-content:start;line-height:1.7"><h1 class="ttl">My story</h1>
 <p>I'm a graphic designer working with restaurants, shops, local businesses, churches and other creatives — the places people walk past, scroll past, or remember.</p>
 <p>I started out designing menus and posters for friends' businesses and kept going. Now I build brand systems, websites, packaging and campaign creative as a one-person studio with a small network of printers and developers.</p>
 <p>What I care about: work that looks considered, reads clearly, and holds up in real life — on a sticker, a storefront, or a phone at 2% battery.</p></div></section>
