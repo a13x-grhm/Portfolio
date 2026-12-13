@@ -4,16 +4,17 @@ The design log for the portfolio website: every rule a page follows, so a new pa
 
 Read this page first, then **Layouts** (the eight page types) and **Sitemap** (what each page is and which layout it uses). Exact values live in the tokens; each piece of UI is shown live under Components.
 
-## The eight rules that never bend
+## The nine rules that never bend
 
 1. **Images first, words second.** A page is mostly full-bleed imagery with 2px gutters (`gutter`). Copy is a few short lines in 11px capitals.
-2. **Only the name is condensed.** Arial Medium at 50% width belongs to ALEX GRAHAM (CRTV) and nothing else. Every heading, statement and title is regular-width Arial.
+2. **Only the name is condensed.** Arial Medium at 50% width belongs to ALEX GRAHAM and nothing else. Every heading, statement and title is regular-width Arial.
 3. **No eyebrow labels.** No small grey words above headings or lists ("BY CLIENT", "INCLUDES", "SECTION 01"). Group with space, not labels. ZARA's own control words are fine: VIEW, + DETAILS, YOU MAY ALSO LIKE, VIEW ALL IN ARCHIVE.
 4. **Never white text on black.** Text is `ink` on `paper` or on a light image. Buttons are outlined, selected states are underlined, dark images carry no text.
 5. **No boxes on fields.** A field is a grey placeholder word on white. Long forms add one faint underline; inline fields get none. A dropdown is its word plus a small chevron, and its open list is white with black text.
 6. **Square everything.** No rounded corners, shadows, gradients, blur or glow. `radius-none` everywhere.
-7. **Navigation lives in the menu.** The header is the hamburger and the wordmark, nothing else. The footer is the newsletter link and the socials, nothing else.
+7. **Navigation lives in the menu, with three shortcuts.** The header is the hamburger and the wordmark at top-left and three pinned links at top-right: FEATURED, ARCHIVE, CONTACT / ABOUT. Nothing else goes in it. The footer is the newsletter link and the socials, nothing else.
 8. **Links are words.** Underline on hover and for the current or selected item. The only icons are the hamburger, its close ✕, the dropdown chevron and + / ✓ on choices.
+9. **Every line is a 1px hairline.** The hamburger, the X, the hero progress bar, section rules, field underlines and button outlines are all 1px, in ink or at a lower opacity. Nothing is drawn thicker. The hamburger and progress bar snap to whole screen pixels so both lines look identical on scaled displays (125%, 150%).
 
 ## Typography
 
@@ -21,8 +22,7 @@ One family: **Arial** (`Arial, Helvetica, sans-serif`), all caps via `text-trans
 
 | Style | Size | Leading | Tracking | Weight | Used for |
 | --- | --- | --- | --- | --- | --- |
-| `wordmark` | clamp(54px, 8.4vw, 100px), drawn at 50% width | .78 | −0.045em | Medium 500 | The name. Nothing else. |
-| `wordmark-tag` | 0.2em of the wordmark, same span | 1 | 0 | Medium 500 | (CRTV) superscript |
+| `wordmark` | clamp(27px, 4.2vw, 50px), drawn at 50% width | .78 | −0.045em | Medium 500 | The name. Nothing else. |
 | `display` | clamp(26px, 4.2vw, 46px) | 1 | −0.01em | 400 | One statement per section, max 12ch wide |
 | `title` | clamp(24px, 3.4vw, 34px) | 1 | −0.01em | 400 | Popup headline; MY STORY, CONTACT |
 | `lead` | 16px | 1.6 | 0.02em | 400 | Field values, dropdowns, the popup sentence, confirmations |
@@ -38,13 +38,26 @@ One family: **Arial** (`Arial, Helvetica, sans-serif`), all caps via `text-trans
 
 ## The wordmark
 
-ALEX GRAHAM with (CRTV) as a superscript, in one span:
+ALEX GRAHAM, in one span, with no superscript:
 
-- Arial Medium 500 (falls back to Arial with a 0.01em text-stroke), tracking −0.045em, leading .78, `transform: scaleX(.5)` from the left edge.
-- (CRTV) sits inside the same span at 0.2em, top-aligned, 0.22em after GRAHAM, so it is condensed and Medium too.
+- Arial Medium 500 (falls back to Arial with a 0.01em text-stroke), tracking −0.045em, leading .78, `transform: scaleX(.5) scaleY(var(--sy))` from the top-left corner.
+- Size clamp(27px, 4.2vw, 50px): half of the original.
 - A transform doesn't change layout, so a wrapper's width is set to half the span's measured width by script, measured again after fonts load and on resize.
-- Position: top-left, 16px down, after the hamburger (20px margin + 22px icon + 16px gap). It always links home.
-- Never recolour, outline, stack, animate or reuse the condensed treatment for any other text.
+- Position: pinned to the top of the viewport (fixed), 18px down, after the hamburger (20px margin + `hamburger` width + 18px gap). It always links home.
+- **It reacts to scroll speed, in height only.** Scrolling down squashes it (to 78% at the fastest); scrolling up stretches it (to 190% at the fastest). It eases back to 100% when scrolling stops. Width never changes. Off for reduced motion.
+- Like the hamburger, it turns ink on light grounds and white on dark ones.
+- Never recolour, outline or stack it, and never use the condensed treatment for any other text.
+
+## The blur orb
+
+A 200px circle of gaussian blur (12px, soft-edged) trails the cursor with a little lag on mouse and trackpad devices. It blurs whatever is under it and shrinks to 56px over links, buttons and fields so they stay readable. No colour, no outline. Hidden on touch screens; follows without lag for reduced motion.
+
+## Images and motion
+
+- **Every image is a link.** Project images open their case study; the home intro image opens About; an industry hero opens the Archive filtered to that industry; the About portrait jumps to Contact. Case-study images open full screen over a blur (Esc, the backdrop or Close shuts it; arrows step through).
+- **Motion is eased, never snappy:** cubic-bezier(.2,.8,.2,1), 0.4–0.6s. Images don't blur or change on hover, except Archive cards (below). The menu and the newsletter popup arrive from an 8px blur. Everything is instant for reduced motion.
+- **Page transition: the page falls.** On any link, the pieces on screen (images, tiles, headings, lines of copy, buttons, the footer) drop off the bottom of the screen, each with a small random tilt (up to 9°) and a staggered start, accelerating like gravity (cubic-bezier(.55,0,1,.45), about 0.55s). The next page's pieces settle in from 28px above, top-left first. The header never moves: the hamburger, the wordmark, the top links and the FILTERS link stay put.
+- **The menu button must always work:** it sits above everything else on the page (the header layer is z-index 8) and has a 12px larger invisible hit area all round.
 
 ## Colour
 
@@ -82,7 +95,8 @@ The `art-*` tokens (olive, bone, clay, ink, sky, butter, sand, paper) are the **
 | `space-md` | 28px | Column gap in info layouts; popup padding |
 | `space-lg` | 44px | Between sections; footer bottom |
 | `space-xl` | 48px | Footer top; above the menu socials |
-| `menu-inset` | 58px | Menu left edge, aligned to the wordmark (20px on phone) |
+| `hamburger` | clamp(40px, 4.2vw, 56px) | Hamburger width (1px hairlines, 10px apart) |
+| `menu-inset` | 20px + `hamburger` + 18px | Menu left edge, aligned to the wordmark (20px on phone) |
 
 - **Images are full-bleed.** They ignore the margin and touch the page edges. Text and captions sit inside the 20px margin.
 - **No max width** on the page. Text blocks cap themselves: copy columns at about 60 characters, statements at 12ch.
@@ -100,8 +114,12 @@ The `art-*` tokens (olive, bone, clay, ink, sky, butter, sand, paper) are the **
 
 These are identical on every page. Never add links to them.
 
-- **Header**: the hamburger (two 22px lines, 5px apart) plus the wordmark, floating over the top of the page at `z-header`. Nothing on the right.
-- **Menu**: fills the viewport on `paper` (`z-menu`). The hamburger turns into a ✕ in the same spot. Content starts below the wordmark, 58px from the left.
+- **Header**: the hamburger plus the wordmark at top-left, and three top links at top-right, over the top of the page.
+  - The **hamburger is pinned**: fixed 12px from the top and 20px from the left on every page, 40–56px wide with two 1px hairlines 10px apart. It turns ink on light grounds, white on dark grounds, and blends (difference) over photos. No box behind it.
+  - The **top links are pinned too**: FEATURED, ARCHIVE, CONTACT / ABOUT, fixed 12px from the top and 20px from the right, 22px apart, in body caps (11px). The current page's link is underlined. Same ink / white / blend rule as the hamburger. On phone they stack right-aligned at 10px, with CONTACT / ABOUT on two lines, so they clear the wordmark.
+  - The **wordmark is pinned too**, and its height reacts to scroll speed (see The wordmark).
+  - Anything sticky (like the case-study panel) sits at least 72px from the top so it clears the pinned controls, and in-page links scroll with a 72px offset.
+- **Menu**: fills the viewport on `paper` (`z-menu`). The hamburger turns into a ✕ in the same spot. Content starts below the wordmark, lined up with it (`menu-inset`).
   - SOLUTIONS, then the five industries and the five services as two indented lists (22px), separated by space and no labels.
   - FEATURED, ARCHIVE and ABOUT / CONTACT, each with a one-line description hanging 22px beneath it.
   - A muted row of socials and JOIN THE NEWSLETTER at the bottom.
@@ -153,6 +171,6 @@ Breakpoints go by page width: phone ≤ 640px (`bp-phone`), tablet 641–900px (
 2. Keep the shell untouched (header, menu, footer). Add the page to the menu: as a main page with a one-line description, or under Solutions.
 3. Lead with an image. Put text in the margin, captions under images, statements in `display`.
 4. Use four type sizes at most, all caps, weight 400.
-5. Check it against the eight rules: no eyebrows, no white on black, no boxes, no radius, nothing condensed but the name.
+5. Check it against the nine rules: no eyebrows, no white on black, no boxes, no radius, nothing condensed but the name, every line 1px.
 6. Check it at 390px, 768px and 1100px+, and confirm every caption still sits under its image.
 7. Read the copy aloud. It should be short, first person, with no invented claims.

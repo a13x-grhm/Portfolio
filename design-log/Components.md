@@ -4,32 +4,36 @@ Every reusable piece of the site, with its rules. Values come from `tokens.json`
 
 ## Wordmark
 
-ALEX GRAHAM (CRTV) in Arial Medium at 50% width: the site's only condensed text and its only flourish.
+ALEX GRAHAM in Arial Medium at 50% width: the site's only condensed text and its only flourish. No superscript.
 
-- **Markup**: `<a href="/"><span class="wb"><span class="ws">Alex Graham<span class="cr">(CRTV)</span></span></span></a>`. Capitals come from CSS.
-- **Type**: the `wordmark` style. font-size clamp(54px, 8.4vw, 100px), weight 500, leading .78, tracking −0.045em, `transform: scaleX(.5)` with `transform-origin: 0 0`, and a `-webkit-text-stroke: .01em currentColor` that firms it up when Arial Medium isn't installed.
-- **(CRTV)**: the `wordmark-tag` style, inside the same span: `font-size: .2em`, top-aligned, `margin-left: .22em`, tracking 0. Because it's inside the scaled span, it is Medium and 50% width too.
+- **Markup**: `<a href="/" id="wm"><span class="wb"><span class="ws">Alex Graham</span></span></a>`. Capitals come from CSS.
+- **Type**: the `wordmark` style. font-size clamp(27px, 4.2vw, 50px), weight 500, leading .78, tracking −0.045em, `transform: scaleX(.5) scaleY(var(--sy,1))` with `transform-origin: 0 0`, and a `-webkit-text-stroke: .01em currentColor` that firms it up when Arial Medium isn't installed.
 - **Width fix**: transforms don't change layout, so set the outer `.wb` width to `ws.offsetWidth × .5` in script. Run it on load, after `document.fonts.ready` and on resize.
-- **Placement**: top-left, after the hamburger, 16px from the top and 20px from the left edge. It links home.
-- **Don't**: recolour it, outline it, stack it on two lines, animate it, or use the condensed treatment for any other words.
+- **Placement**: pinned (fixed) at the top-left, 18px from the top, starting after the hamburger (20px + `hamburger` + 18px from the left edge). It links home.
+- **Scroll stretch**: script tracks scroll speed and sets `--sy`. Down squashes to 78% at most, up stretches to 190% at most, and it eases back to 1 when scrolling stops. Height only, never width. Off for reduced motion.
+- **Tone**: ink on light grounds, white on dark, like the hamburger.
+- **Don't**: recolour it, outline it, stack it on two lines, or use the condensed treatment for any other words.
 
 ## Header
 
-The hamburger and the wordmark, floating over the top-left of every page. Nothing else goes in it.
+The hamburger and the wordmark at the top-left of every page, and three top links at the top-right. Nothing else goes in it.
 
-- **Position**: fixed (or absolute) at the top-left, padding 16px 20px, `z-header` (3). It sits over the hero image or the header spacer.
-- **Hamburger**: two 22px × 1px ink lines, 5px apart, in a 22 × 22 hit area with a 16px gap before the wordmark. `role="button"`, `aria-label="Menu"`. When the menu is open, the lines rotate ±45° into a ✕ in the same spot.
+- **Position**: the wordmark sits at the top of the page (absolute, 16px down) over the hero image or the header spacer; the hamburger and top links are fixed above it (`z-index` 4).
+- **Hamburger**: two 1px hairlines, `hamburger` wide (40px on phone up to 56px on desktop) and 10px apart, in a 40px-tall hit area, with an 18px gap before the wordmark. `aria-label="Menu"`. When the menu is open, the lines rotate ±45° into a ✕ in the same spot.
+- **Pinned**: the hamburger is `position: fixed` 12px from the top and 20px from the left, so it stays put while you scroll; the wordmark scrolls away with the page.
+- **Tone**: the hamburger reads the colour underneath it and turns ink on light grounds, white on dark grounds, and white with `mix-blend-mode: difference` over photos and video. Never put a box or circle behind it.
 - **Wordmark**: see Wordmark. It always links home.
-- **Over images**: stays ink. Choose or crop hero images so the top-left is light and calm.
-- **Never**: page links, search, an inquiry counter or icons on the right. Navigation lives in the Menu.
+- **Over images**: the wordmark stays ink, so choose or crop hero images with a light, calm top-left. The pinned controls follow the tone rule.
+- **Never**: more links than the three top links, search, a cart or inquiry counter, or icons. Everything else lives in the Menu.
 - **Spacer**: pages without a hero start with blank paper, wordmark height × .78 + 64px tall, so content clears the header.
+- **Top links**: FEATURED, ARCHIVE, CONTACT / ABOUT, pinned at the top-right (fixed, 12px down, 20px in, 22px apart) in 11px body caps. The current page's link is underlined. Same tone rule as the hamburger. On phone: stacked and right-aligned at 10px, CONTACT / ABOUT split over two lines. They repeat links from the menu on purpose, as shortcuts.
 
 ## Menu
 
 A full-viewport menu on paper that holds all of the site's navigation, set in hanging indents.
 
 - **Opens** from the hamburger and fills the whole viewport (`z-menu` 2, under the header). Closes from the ✕, with Esc, or when you pick a link.
-- **Starts** below the wordmark: top padding = wordmark height × .78 + 70px. Left edge at `menu-inset` (58px), lined up with the wordmark. On phone, 20px.
+- **Starts** below the wordmark: top padding = wordmark height × .78 + 70px. Left edge at `menu-inset` (20px + `hamburger` + 18px), lined up with the wordmark. On phone, 20px.
 - **Left column (2fr)**: SOLUTIONS, then two lists indented by `hang` (22px). The five industries come first, then the five services. On desktop the lists sit side by side (56px apart). On tablet and phone they stack, with 14px between them. No labels on either list.
 - **Right column (1fr)**: FEATURED, ARCHIVE, ABOUT / CONTACT. Under each, a one-line description in `ink-muted`, hanging 22px in, max 32ch.
 - **Bottom row**: INSTAGRAM, BEHANCE, LINKEDIN, PINTEREST and JOIN THE NEWSLETTER in `ink-muted`, 48px below the lists.
