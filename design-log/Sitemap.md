@@ -49,7 +49,7 @@ Each one is a product-detail page built around one project:
 | Marketing / ad crtv | Studio Oka | Ongoing |
 
 - **Deliverables**: five per service, shown as the size-style list.
-- **ADD TO INQUIRY**: adds the service and ticks it on the contact form.
+- **ADD TO INQUIRY**: adds the service and picks it in the contact form's SERVICE blank.
 - **Expand rows**: BRIEF (what the client needed), PROCESS, and DELIVERED (the deliverables). Add real results only when you have them.
 
 ## Featured
@@ -62,7 +62,7 @@ Every project, opening as the Wall: an endless canvas you drag around, with the 
 
 ## About / Contact
 
-MY STORY (portrait and three paragraphs), CONTACT (email, Instagram, location, availability), then the inquiry form.
+A short MY STORY (narrow portrait and two paragraphs), then a hairline and CONTACT (email on the left, the ad lib inquiry form on the right), which peeks out on the first screen.
 
 ## Newsletter
 

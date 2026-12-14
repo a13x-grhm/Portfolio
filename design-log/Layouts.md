@@ -79,9 +79,9 @@ ZARA's product page. Used for the five service case studies.
 Words beside a picture. Used for About / Contact.
 
 - Two columns, 1fr / 1.2fr, 28px gap, 20px margin.
-- Block one: a 3:4 portrait, then MY STORY in `title` and three short paragraphs in `body`.
-- A hairline, then block two: CONTACT in `title` and a list of label (muted) and value pairs, then the inquiry form.
-- Form order: NAME, EMAIL, INDUSTRY (dropdown), the service choice list, MESSAGE, then SEND INQUIRY.
+- Block one, kept short so the contact form peeks out on the first screen: a narrow 3:4 portrait (about a third of the width, also beside the text on phone), then MY STORY in `title` and two short paragraphs in `body`.
+- A hairline, then block two: CONTACT in `title` with the label (muted) and value pairs on the left, the inquiry form on the right.
+- The inquiry form is an ad lib sentence, the same pattern as the newsletter: "Hi, I'm NAME and my business is in INDUSTRY ▾. I'd like help with SERVICE ▾. You can reach me at EMAIL. Here's the idea:" then a borderless message field that grows as you type, then SEND INQUIRY. Blanks are grey caps placeholders with no box or line, and widen to fit what's typed. Sentence size is 16–20px. One error line under the message names every missing blank.
 - Phone: one column.
 
 ## 8. Overlay (newsletter popup)

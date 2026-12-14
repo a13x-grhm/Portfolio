@@ -128,7 +128,7 @@ These are identical on every page. Never add links to them.
 
 ## Forms
 
-- **Text field**: `lead` style on `paper`, grey caps placeholder (NAME, EMAIL), no box. In a contact form, add one `field-line` underline. Inline in a sentence, no line at all.
+- **Text field**: `lead` style on `paper`, grey caps placeholder (NAME, EMAIL), no box. Forms are written as sentences (the newsletter and the contact form), so blanks sit inline with no line at all.
 - **Dropdown**: the current word plus a 6px chevron (1px ink, rotated 45°). Its width fits the chosen option. Grey until chosen, then ink. The open list is white with black text.
 - **Choice list**: "+ ITEM" toggles to "✓ ITEM", underlined.
 - **Button**: full width, 1px ink outline, 15px padding, tracking 0.06em, `hover` fill on hover. One per form. The label is a short verb phrase: SEND INQUIRY, YES, EMAIL ME, ADD TO INQUIRY.
