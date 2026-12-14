@@ -1,5 +1,5 @@
 EMAIL = 'hey@alexgraham.lol'
-SOCIALS = [('Instagram','#'),('Behance','#'),('LinkedIn','#'),('Pinterest','#')]
+SOCIALS = [('Instagram','#'),('Cosmos','#'),('LinkedIn','#'),('Pinterest','#')]
 
 def R(l,t,w,h,bg,x=''):
     if x.startswith('border-radius:50%'): x += ';height:auto;aspect-ratio:1'

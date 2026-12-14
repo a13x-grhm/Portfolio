@@ -153,17 +153,14 @@ arch = f'''<div class="pt"></div><h1 class="skip">Archive</h1>
 write('archive/index.html', shell('Archive — Alex Graham (CRTV)', 'Every project, sorted by service or industry.', '../', arch))
 
 about = f'''<div class="pt"></div>
-<section class="info"><a class="il" href="#contact">{art("portrait","","Portrait of Alex Graham")}</a><div style="display:grid;gap:14px;align-content:start;line-height:1.7"><h1 class="ttl">My story</h1>
-<p>I'm a graphic designer working with restaurants, shops, local businesses, churches and other creatives — the places people walk past, scroll past, or remember.</p>
-<p>I started out designing menus and posters for friends' businesses and kept going. Now I build brand systems, websites, packaging and campaign creative as a one-person studio with a small network of printers and developers.</p>
+<section class="info sty"><a class="il" href="#contact">{art("portrait","","Portrait of Alex Graham")}</a><div style="display:grid;gap:14px;align-content:start;line-height:1.7"><h1 class="ttl">My story</h1>
+<p>I'm a graphic designer working with restaurants, shops, local businesses, churches and other creatives. I started out designing menus and posters for friends' businesses; now I build brand systems, websites, packaging and campaign creative as a one-person studio.</p>
 <p>What I care about: work that looks considered, reads clearly, and holds up in real life — on a sticker, a storefront, or a phone at 2% battery.</p></div></section>
 <section class="info" id="contact" style="border-top:1px solid var(--hair);padding-top:32px"><div style="display:grid;gap:16px;align-content:start;line-height:1.6"><h2 class="ttl">Contact</h2><div><span class="mu">Email</span><br><a class="u" href="mailto:{EMAIL}" style="text-transform:none;letter-spacing:0">{EMAIL}</a></div></div>
-<form class="f" id="cf" novalidate>
-<input id="cname" autocomplete="name" placeholder="Name" aria-label="Name"><div class="err" id="e1" role="alert"></div>
-<input id="cemail" type="email" autocomplete="email" placeholder="Email" aria-label="Email"><div class="err" id="e2" role="alert"></div>
-<span class="dd"><select id="cind" aria-label="Industry"><option value="">Industry</option>{''.join(f"<option>{i['name']}</option>" for i in INDUSTRIES)}</select></span>
-<div class="ch" id="svc" role="group" aria-label="Services">{''.join(f'<button type="button" data-k="{s["key"]}" aria-pressed="false">{s["name"]}</button>' for s in SERVICES)}</div>
-<textarea id="cmsg" rows="4" placeholder="Tell me about your project" aria-label="Message"></textarea><div class="err" id="e3" role="alert"></div>
+<form class="al" id="cf" novalidate>
+<div class="nls">Hi, I'm<input id="cname" autocomplete="name" placeholder="Name" aria-label="Your name">and my business is in<span class="dd"><select id="cind" aria-label="Your industry"><option value="">Industry</option>{''.join(f"<option>{'Creative' if i['name']=='Creatives' else i['name']}</option>" for i in INDUSTRIES)}<option>Something else</option></select></span>. I'd like help with<span class="dd"><select id="csvc" aria-label="What you need"><option value="">Service</option>{''.join(f'<option value="{s["name"]}" data-k="{s["key"]}">{s["name"]}</option>' for s in SERVICES)}<option>A few things</option></select></span>. You can reach me at<input id="cemail" type="email" autocomplete="email" placeholder="Email" aria-label="Your email">. Here's the idea:</div>
+<textarea id="cmsg" rows="1" placeholder="Tell me about your project" aria-label="About your project"></textarea>
+<div class="err" id="cerr" role="alert"></div>
 <button class="btn" type="submit">Send inquiry</button><p class="ok" id="cok" aria-live="polite"></p></form></section>'''
 write('about/index.html', shell('About / contact — Alex Graham (CRTV)', 'My story, how I work, and how to start a project.', '../', about))
 
