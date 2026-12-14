@@ -156,8 +156,8 @@ if (ag) {
       const r = el.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, cx = r.left + r.width / 2, cy = r.top + r.height / 2, g = matchMedia('(hover: hover)').matches ? 1.06 : 1;
       tip.style.left = (cx - w * g / 2 - b.left) + 'px'; tip.style.top = (cy + h * g / 2 - b.top + 8) + 'px'; tip.style.width = w * g + 'px';
       if (tip.dataset.k !== el.dataset.k) { tip.classList.remove('on'); tip.innerHTML = `<span>${chars(p.name, 0)}</span><span>${chars(yr, p.name.length)}</span>`; tip.dataset.k = el.dataset.k; void tip.offsetWidth; }
-      tip.hidden = false; tip.classList.add('on'); };
-    const hideTip = () => { tip.classList.remove('on'); tip.dataset.k = ''; armed = null; };
+      tip.hidden = false; tip.classList.add('on'); window.agCard = el; };
+    const hideTip = () => { tip.classList.remove('on'); tip.dataset.k = ''; armed = null; window.agCard = null; };
     // dragging, with a little glide after letting go
     let down = null, moved = 0, vx = 0, vy = 0, lt = 0, glide = 0;
     wall.addEventListener('pointerdown', e => { if (e.button) return; cancelAnimationFrame(glide); down = {x:e.clientX, y:e.clientY, a:e.target.closest('.wi'), type:e.pointerType}; moved = 0; vx = vy = 0; lt = performance.now(); wall.setPointerCapture(e.pointerId); });
@@ -195,25 +195,25 @@ if (ag) {
   addEventListener('hashchange', fromHash); fromHash();
 }
 
-/* contact form */
+/* contact form: an ad lib sentence, same as the newsletter */
 const cf = $('#cf');
 if (cf) {
-  const picks = $$('#svc button');
-  picks.forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
-  const pre = location.hash.startsWith('#service-') && $(`#svc [data-k="${location.hash.slice(9)}"]`); if (pre) pre.setAttribute('aria-pressed', 'true');
-  const err = (id, m) => { $('#' + id).textContent = m; };
-  [['cname','e1'],['cemail','e2'],['cmsg','e3']].forEach(([f,e]) => $('#' + f).addEventListener('input', () => err(e, '')));
+  const fit = i => { msr.style.fontSize = getComputedStyle(i).fontSize; msr.textContent = i.value || i.placeholder; i.style.width = (msr.offsetWidth + 8) + 'px'; };
+  const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  const ins = ['#cname','#cemail'].map(s => $(s)), msg = $('#cmsg'), cerr = $('#cerr'), svc = $('#csvc');
+  ins.forEach(i => { fit(i); i.addEventListener('input', () => { fit(i); cerr.textContent = ''; }); });
+  msg.addEventListener('input', () => { grow(msg); cerr.textContent = ''; }); grow(msg);
+  if (document.fonts) document.fonts.ready.then(() => { ins.forEach(fit); grow(msg); });
+  addEventListener('resize', () => grow(msg));
+  const pre = location.hash.startsWith('#service-') && [...svc.options].findIndex(o => o.dataset.k === location.hash.slice(9));
+  if (pre > 0) { svc.selectedIndex = pre; sizeSel(svc); }
   cf.addEventListener('submit', async e => { e.preventDefault();
-    const name = $('#cname').value.trim(), email = $('#cemail').value.trim(), msg = $('#cmsg').value.trim(), ind = $('#cind').value;
-    const svc = picks.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent);
-    let ok = true;
-    if (!name) { err('e1', 'Enter your name.'); ok = false; }
-    if (!okEmail(email)) { err('e2', 'Enter a valid email.'); ok = false; }
-    if (!msg) { err('e3', 'Tell me a little about the project.'); ok = false; }
-    if (!ok) return;
-    const data = {name, email, industry: ind, services: svc, message: msg};
-    if (SETTINGS.contactEndpoint) { try { await post(SETTINGS.contactEndpoint, data); cf.outerHTML = '<p class="ok">Thank you. I’ll be in touch soon.</p>'; } catch(x) { err('e3', 'That didn’t go through. Email me directly at ' + SETTINGS.email + '.'); } }
-    else { mailto('New project: ' + name, `Name: ${name}\nEmail: ${email}\nIndustry: ${ind || '—'}\nServices: ${svc.join(', ') || '—'}\n\n${msg}`); $('#cok').textContent = 'Your email app should open with this ready to send.'; }
+    const name = ins[0].value.trim(), email = ins[1].value.trim(), m = msg.value.trim(), ind = $('#cind').value, s = svc.value;
+    const miss = [!name && 'your name', !okEmail(email) && 'a valid email', !m && 'a little about the project'].filter(Boolean);
+    if (miss.length) { cerr.textContent = 'Fill in ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'; return; }
+    const data = {name, email, industry: ind, services: s ? [s] : [], message: m};
+    if (SETTINGS.contactEndpoint) { try { await post(SETTINGS.contactEndpoint, data); cf.outerHTML = '<p class="ok">Thank you. I’ll be in touch soon.</p>'; } catch(x) { cerr.textContent = 'That didn’t go through. Email me directly at ' + SETTINGS.email + '.'; } }
+    else { mailto('New project: ' + name, `Name: ${name}\nEmail: ${email}\nIndustry: ${ind || '—'}\nService: ${s || '—'}\n\n${m}`); $('#cok').textContent = 'Your email app should open with this ready to send.'; }
   });
 }
 
@@ -318,7 +318,7 @@ if (cf) {
    then the next page's pieces settle in from just above. Only what is on screen moves. Nothing moves for reduced motion. */
 {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PIECES = 'main a:has(.t), main .lbx, main .t:not(a .t):not(.lbx .t):not(.wi .t), main h1:not(.skip), main h2, main p, main li, main summary, main .btn, main .cap, main .sz > div, .hsc, .hbar, .corner, .wi, .fo > *, .mn .g, .mn .mf';
+  const PIECES = 'main a:has(.t), main .lbx, main .t:not(a .t):not(.lbx .t):not(.wi .t), main h1:not(.skip), main h2, main p, main li, main summary, main .btn, main .cap, main .sz > div, main .nls, main .al textarea, main .err, main .info .mu, main .info .mu + br + a, .hsc, .hbar, .corner, .wi, .wtip.on, .fo > *, .mn .g, .mn .mf';
   const onScreen = () => { const seen = new Set(); return [...document.querySelectorAll(PIECES)].filter(el => {
     for (const s of seen) if (s.contains(el)) return false;                 // skip pieces inside a piece that already moves
     const r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false;
@@ -334,9 +334,14 @@ if (cf) {
     if (still) { location.href = a.href; return; }
     try { sessionStorage.setItem('ag-pt-go', '1'); } catch (err) {}
     const els = onScreen(); let longest = 0;
-    els.forEach(el => { const r = el.getBoundingClientRect(), d = Math.random() * 90 + (innerHeight - r.bottom) * .08, tilt = (Math.random() * 2 - 1) * 9, dur = 520 + Math.random() * 120;
+    const plan = new Map(), card = window.agCard && document.querySelector('.wtip.on') ? window.agCard : null;
+    els.forEach(el => { const r = el.getBoundingClientRect(); plan.set(el, {r, dist:innerHeight - r.top + 40, d:Math.random() * 90 + (innerHeight - r.bottom) * .08, tilt:(Math.random() * 2 - 1) * 9, dur:520 + Math.random() * 120}); });
+    const tip = els.find(el => el.classList.contains('wtip'));                 // the Archive caption falls in step with its card
+    if (tip && card && plan.has(card)) { const c = plan.get(card), t = plan.get(tip); Object.assign(t, {d:c.d, tilt:c.tilt, dur:c.dur, dist:c.dist});
+      tip.style.transformOrigin = `${c.r.left + c.r.width / 2 - t.r.left}px ${c.r.top + c.r.height / 2 - t.r.top}px`; }   // tilt around the card's centre, as one piece
+    els.forEach(el => { const {d, tilt, dur, dist} = plan.get(el), grown = el === card && matchMedia('(hover: hover)').matches ? ' scale(1.06)' : '';
       longest = Math.max(longest, d + dur);
-      el.animate([{transform:'none'}, {transform:`translateY(${innerHeight - r.top + 40}px) rotate(${tilt}deg)`}], {duration:dur, delay:d, easing:'cubic-bezier(.55,0,1,.45)', fill:'forwards'}); });
+      el.animate([{transform:grown ? grown.trim() : 'none'}, {transform:`translateY(${dist}px) rotate(${tilt}deg)` + grown}], {duration:dur, delay:d, easing:'cubic-bezier(.55,0,1,.45)', fill:'forwards'}); });
     setTimeout(() => { location.href = a.href; }, Math.min(640, longest * .82));
   };
   window.agGo = go;
