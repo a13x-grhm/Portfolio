@@ -225,3 +225,7 @@ html.pt-enter main,html.pt-enter .fo{opacity:0}
 
 
 @media(max-width:700px){.info.sty{grid-template-columns:minmax(0,.4fr) minmax(0,1fr)}}
+
+/* home: hero and intro panel sit on white; the artwork keeps its own colours */
+.hero.hs{background:var(--paper)!important}
+.split .tx{background:var(--paper)}
