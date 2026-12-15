@@ -29,13 +29,13 @@ ART = {
  'i-retail':(S, R(26,38,48,46,B,'border-radius:40% 40% 6px 6px')),
  'i-local':(B, R(18,32,64,68,O,AR)+R(36,70,28,30,K,AR)),
  'i-creatives':(C, R(12,12,50,40,K)+R(38,58,50,30,P)),
- 'i-church':(Y, R(14,20,20,60,P,AR)+R(40,14,20,66,O,AR)+R(66,20,20,60,P,AR)),
+ 'i-nonprofit':(Y, R(14,20,20,60,P,AR)+R(40,14,20,66,O,AR)+R(66,20,20,60,P,AR)),
  # wide heroes
  'h-hospitality':(B, R(46,10,40,72,C,CI+';height:auto;aspect-ratio:1')+R(56,24,20,36,P,CI+';height:auto;aspect-ratio:1')),
  'h-retail':(S, R(52,24,26,66,B,'border-radius:40% 40% 8px 8px')+R(58,14,14,12,B)+R(30,58,14,32,K,'border-radius:40% 40% 6px 6px')),
  'h-local':(P, R(50,16,34,84,O,AR)+R(60,52,14,48,K,AR)),
  'h-creatives':(B, R(44,10,26,50,K)+R(62,40,28,46,C)+R(70,52,10,22,Y,CI)),
- 'h-church':(Y, R(44,18,12,82,P,AR)+R(60,10,12,90,O,AR)+R(76,18,12,82,P,AR)),
+ 'h-nonprofit':(Y, R(44,18,12,82,P,AR)+R(60,10,12,90,O,AR)+R(76,18,12,82,P,AR)),
  'split':(K, R(18,16,64,51,Y,CI)+R(0,70,100,30,C)),
  'tile-featured':(Y, R(22,16,56,45,C,CI)+R(36,62,28,18,K)),
  'tile-archive':(S, R(14,14,34,58,O)+R(52,30,34,42,B)),
@@ -52,8 +52,8 @@ INDUSTRIES = [
       lines=['A brand that looks established on day one.','A site where booking takes one tap.','Signs, cards and vans that all match.']),
  dict(key='creatives', name='Creatives', short='Creatives', statement='Your work, framed properly',
       lines=['Identity for studios, makers, labels and artists.','Launch creative that matches the work it sells.','Portfolios that let the work do the talking.']),
- dict(key='church', name='Church / ministry', short='Church', statement='Welcome people before they walk in',
-      lines=['Sermon series artwork, slides and social in one look.','Signage that gets a first-time guest from the lot to a seat.','A website that answers what time, where, and what to expect.']),
+ dict(key='nonprofit', name='Non-profit', short='Non-profit', statement='Make the mission easy to back',
+      lines=['Campaign artwork, event slides and social in one look.','Signage that gets a first-time visitor from the street to the door.','A website that answers what you do, who it helps, and how to give.']),
 ]
 IND = {i['key']:i for i in INDUSTRIES}
 
@@ -75,12 +75,12 @@ PROCESS = 'Discovery call, two directions, one round of refinement, then final f
 PROJECTS = [  # key, name, service, industry, year, art
  ('ember','Salt and Ember','print-packaging','hospitality',2026,'ember'),
  ('northform','North Form Ceramics','web-design','retail',2026,'northform'),
- ('grace','Grace Street Church','branding','church',2026,'grace'),
+ ('grace','Grace Street Collective','branding','nonprofit',2026,'grace'),
  ('halcyon','Halcyon Pilates','branding','local',2025,'halcyon'),
  ('winter','Winter Market','seasonal-branding','hospitality',2025,'winter'),
  ('oka','Studio Oka','marketing','creatives',2025,'oka'),
- ('harvest','Harvest Night','seasonal-branding','church',2025,'harvest'),
- ('opendoor','Open Door Ministry','web-design','church',2025,'opendoor'),
+ ('harvest','Harvest Night','seasonal-branding','nonprofit',2025,'harvest'),
+ ('opendoor','Open Door Foundation','web-design','nonprofit',2025,'opendoor'),
  ('fieldnote','Fieldnote Coffee','print-packaging','hospitality',2025,'fieldnote'),
  ('lune','Lune Florals','seasonal-branding','retail',2024,'lune'),
  ('harbor','Harbor Dental','web-design','local',2024,'harbor'),
@@ -94,10 +94,10 @@ FEATURED = ['ember','northform','halcyon','winter','oka']
 # Home hero slideshow. The background and the line stay put; only the graphic inside the frame
 # (left 50%, top 22%, 30% wide, 62% tall) changes. Each entry: (graphic, featured project).
 HERO_BG = O
-HERO_SLIDES = [
- (R(50,22,30,62,B)+R(60,44,14,'auto',C,CI+';aspect-ratio:1'), 'ember'),
- (R(50,22,30,62,P)+R(57,42,16,22,O), 'northform'),
- (R(50,22,30,62,P,'border-radius:999px 999px 4px 4px')+R(57,40,16,34,C,AR), 'halcyon'),
- (R(50,22,30,62,Y)+R(58,34,14,'auto',P,CI+';aspect-ratio:1'), 'winter'),
- (R(50,22,30,62,B,AR)+R(57,52,16,32,K,AR), 'oka'),
+HERO_SLIDES = [  # (card colour, shapes placed in % of the 3:4 frame, project)
+ (B, R(30,38,40,'auto',C,CI+';aspect-ratio:1'), 'ember'),
+ (P, R(30,30,40,38,O), 'northform'),
+ (P, R(32,30,36,46,C,AR), 'halcyon'),
+ (Y, R(32,26,36,'auto',P,CI+';aspect-ratio:1'), 'winter'),
+ (B, R(30,44,40,56,K,AR), 'oka'),
 ]
