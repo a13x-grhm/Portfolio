@@ -39,9 +39,10 @@ img{max-width:100%;display:block}
 .pt{height:calc(var(--wm)*.78 + 64px)}
 
 /* menu */
-.mn{position:fixed;inset:0;background:var(--paper);z-index:2;overflow:auto;padding:calc(var(--wm)*.78 + 70px) 40px 40px calc(20px + var(--hbw) + 18px);line-height:2.1}
+.mn{position:fixed;inset:0;background:var(--paper);z-index:6;overflow:auto;padding:calc(var(--wm)*.78 + 70px) 40px 40px calc(20px + var(--hbw) + 18px);line-height:2.1}
 .mn[hidden]{display:none}
-.mg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+html.menu-open .flc,html.menu-open .orb{visibility:hidden}
 .sub2{display:grid;grid-template-columns:repeat(2,max-content);gap:0 56px;padding-left:22px}
 .mn .g{margin-bottom:18px}.mn .d{padding-left:22px;color:var(--muted);line-height:1.6;max-width:34ch}
 .mn a,.mn .d span{display:block;padding:3px 0 3px 16px;text-indent:-16px;line-height:1.5}
@@ -62,11 +63,26 @@ a:hover .cap,a:hover .cap2{text-decoration:underline}
 /* campaign hero */
 .hero{position:relative;height:clamp(520px,58vw,760px);aspect-ratio:auto}
 .hero .corner{position:absolute;right:20px;bottom:22px}
+/* home slider: the hero fills the screen. Each project graphic sits in one 3:4 frame, aligned right and as large as
+   fits between the header and the caption line; the progress bar matches its width just below it. The mission
+   statement sits left and runs slightly over the frame's left edge. Phones and other tall screens stack: the
+   statement above, overlapping the top of the frame. */
+.hero.hs{height:100vh;height:100svh;min-height:420px}
+.hwrap{position:absolute;inset:96px 20px 80px;container-type:size;display:grid;place-items:center end;--fw:min(62cqw,calc((100cqh - 24px) * 3 / 4))}
+.hbox{width:var(--fw)}
+.hframe{position:relative;aspect-ratio:3/4}
+.hmis{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:2;margin:0;font:400 min(calc((100cqw - var(--fw) * .86) / 12.8),16cqh)/1.02 Arial,Helvetica,sans-serif;letter-spacing:-.01em;text-transform:uppercase;pointer-events:none}
+.hmis span{display:block;white-space:nowrap}
+@media (orientation:portrait){
+ .hwrap{place-items:end end;--fw:min(78cqw,calc(62cqh * 3 / 4))}
+ .hmis{top:auto;transform:none;right:0;bottom:calc(var(--fw) * 4 / 3 + 23px - 1.1em);font-size:clamp(30px,8.4vw,58px)}
+ .hmis span{display:inline;white-space:normal}
+}
 /* home hero slideshow: the ground and the line stay; the graphic crossfades. The line under the frame
    is the progress bar: one segment per slide, the current one fills with an ease-in-out over 5s. */
 .hs .sl{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
 .hs .sl.on{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
-.hbar{position:absolute;left:50%;top:88%;width:30%;height:0;display:flex;z-index:1}
+.hbar{position:relative;width:100%;height:0;margin-top:23px;display:flex;z-index:1}
 .hbar button{position:relative;flex:1;height:0;padding:0;background:none;border:0;border-top:var(--hl,1px) solid rgba(27,27,27,.3);cursor:pointer}
 .hbar button::before{content:"";position:absolute;inset:-12px 0}
 .hbar b{position:absolute;left:0;right:0;top:calc(var(--hl,1px) * -1);height:0;border-top:var(--hl,1px) solid var(--ink);transform:scaleX(0);transform-origin:left center}
@@ -153,6 +169,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:1px dott
 
 @media (max-width:640px){
  .hero{height:auto;aspect-ratio:9/16}
+ .hero.hs{height:100vh;height:100svh;aspect-ratio:auto}
+ .split .tx{justify-content:flex-end}
  .split,.band,.lb1,.lb1.rev,.lb2,.pd,.info{grid-template-columns:1fr}.lb2>div+div{padding-top:0}.lb1.rev .fc{order:2}
  .pd{padding-right:0}.pd .panel{position:static;padding:0 20px}
  .g3,.g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g5>:last-child{grid-column:span 2}.g5>:last-child .t{aspect-ratio:4/3}
@@ -229,3 +247,65 @@ html.pt-enter main,html.pt-enter .fo{opacity:0}
 /* home: hero and intro panel sit on white; the artwork keeps its own colours */
 .hero.hs{background:var(--paper)!important}
 .split .tx{background:var(--paper)}
+
+.split .tx{justify-content:flex-end}
+
+/* a hairline between sections, as its own element so it can fall with the page */
+.rule{border:0;border-top:1px solid var(--hair);margin:0 0 32px;height:0}
+
+/* top nav: Contact and About are separate pages, still read as one "Contact / About" item */
+.tn .ca{white-space:nowrap}
+@media (max-width:640px){.tn .ca{display:block;text-align:right;white-space:normal}.tn .ca a:last-child{display:block}}
+
+/* ad lib blanks (contact form and newsletter): a hairline to write on, and a small caption under it naming
+   what goes there. The answer is set in ink like the rest of the sentence. */
+.nls{line-height:2.4}
+.nls .bl{position:relative;display:inline-block;margin:0 6px;vertical-align:baseline;line-height:1.4}
+.nls .bl input,.nls .bl select{width:auto;min-width:7.5em;margin:0;padding:0 2px 2px;border-bottom:var(--hl,1px) solid var(--ink);color:var(--ink);font-size:inherit;line-height:1.4}
+.nls .bl select{padding-right:20px}
+.nls .bl input:focus-visible,.nls .bl select:focus-visible,.rl textarea:focus-visible{outline:none;box-shadow:0 var(--hl,1px) 0 var(--ink)}
+.bl small{position:absolute;left:2px;top:100%;margin-top:4px;font-size:9px;line-height:1;letter-spacing:.08em;color:var(--muted);white-space:nowrap;pointer-events:none;transition:color .15s}
+.bl:focus-within small{color:var(--ink)}
+.bl.miss small{color:var(--err)}.nls .bl.miss input,.nls .bl.miss select{border-bottom-color:var(--err)}
+/* the message: ruled hairlines, one per line of text, that grow with it */
+.rl{position:relative;display:block;margin:0 0 4px}
+.rl textarea{display:block;width:100%;padding:0;border:0;resize:none;overflow:hidden;font-size:clamp(16px,1.6vw,20px);line-height:2.2;
+ background:transparent repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.2em - var(--hl,1px)),var(--ink) calc(2.2em - var(--hl,1px)),var(--ink) 2.2em) 0 0/100% 2.2em local}
+.rl.miss textarea{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.2em - var(--hl,1px)),var(--err) calc(2.2em - var(--hl,1px)),var(--err) 2.2em)}
+
+/* contact: the ad lib sits in the middle of the screen; cards of past work float around it */
+.ct{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:110px 20px 90px;overflow:hidden}
+.cfl{position:absolute;inset:0;z-index:0}
+.cc{position:absolute;left:0;top:0;display:block;width:120px;will-change:transform;transform:translate(-999px,-999px);visibility:hidden}
+.cc .t{aspect-ratio:3/4}
+.cfm{position:relative;z-index:1;width:min(640px,100%);display:grid;gap:22px}
+.cfm .ok:empty{display:none}.cfm .al{gap:10px}
+.cfm .al .nls{font-size:clamp(17px,1.7vw,21px)}
+@media (max-width:899px){.ct{place-items:start center;padding:330px 20px 330px}}
+@media (max-width:640px){.ct{padding:270px 20px 270px}}
+
+/* Featured: an editorial grid. 12 columns, 20px gutters and margins on desktop; 6 columns on tablet; 1 on phone.
+   Every image and caption sits on column lines. Vertical rhythm is one 48px unit (--u): spreads are 2u apart,
+   the staggered image in the pair drops exactly 2u. Images in the same role share one ratio (wide 3:2, pair 4:5,
+   panorama 16:7), and every caption is the same block: number, name, industry, service — year. */
+.eg{--u:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;padding:0 20px;margin:0 0 calc(var(--u) * 2)}
+.eg figure{margin:0;min-width:0}
+.eg .lbcap{display:grid;gap:0;padding-top:10px;line-height:1.5}
+.s1 .im{grid-column:1/9}.s1 .cp{grid-column:10/13;align-self:end}
+.s2 .a{grid-column:2/7}.s2 .b{grid-column:8/13;margin-top:calc(var(--u) * 2)}
+.s3 .im{grid-column:1/13}.s3 .lbcap{width:calc((100% - 220px) / 12 * 3 + 40px)}
+.s4 .cp{grid-column:1/4;align-self:end}.s4 .im{grid-column:5/13}
+.eg.ft{display:block;margin-top:0}
+.s1 .cp .lbcap,.s4 .cp .lbcap{padding-top:0}
+@media (max-width:900px){
+ .eg{grid-template-columns:repeat(6,minmax(0,1fr));--u:40px}
+ .s1 .im,.s4 .im,.s3 .im{grid-column:1/7}.s1 .cp,.s4 .cp{grid-column:1/4;align-self:start}.s1 .cp .lbcap{padding-top:10px}
+ .s4 .cp{order:2}.s4 .cp .lbcap{padding-top:10px}
+ .s2 .a{grid-column:1/4}.s2 .b{grid-column:4/7}
+ .s3 .lbcap{width:auto}
+}
+@media (max-width:640px){
+ .eg{grid-template-columns:minmax(0,1fr);--u:28px}
+ .s1 .im,.s1 .cp,.s2 .a,.s2 .b,.s3 .im,.s4 .im,.s4 .cp{grid-column:1/-1}
+ .s2 .b{margin-top:var(--u)}
+}

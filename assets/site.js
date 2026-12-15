@@ -18,7 +18,7 @@ const ro = new ResizeObserver(fit); ro.observe(document.documentElement);
 
 /* menu */
 const hb = $('#hb'), menu = $('#menu');
-const setMenu = open => { menu.hidden = !open; hb.setAttribute('aria-expanded', open); document.documentElement.style.overflow = open ? 'hidden' : ''; if (open) menu.querySelector('a')?.focus(); };
+const setMenu = open => { menu.hidden = !open; hb.setAttribute('aria-expanded', open); document.documentElement.style.overflow = open ? 'hidden' : ''; document.documentElement.classList.toggle('menu-open', open); if (open) menu.querySelector('a')?.focus(); };
 hb.addEventListener('click', () => setMenu(menu.hidden));
 // Pinned controls (hamburger, top links): read the colour underneath and pick ink or white.
 const tn = $('#tn');
@@ -42,7 +42,7 @@ addEventListener('scroll', toneQueue, { passive: true }); addEventListener('resi
 hb.addEventListener('click', toneQueue); tone();
 /* Keep the 1px hairlines crisp at any display scaling: put them on whole device pixels. */
 const snapLines = () => { const d = window.devicePixelRatio || 1, r = v => Math.round(v * d) / d + 'px', st = document.documentElement.style; st.setProperty('--hbt', r(12)); st.setProperty('--hb1', r(14)); st.setProperty('--hb2', r(25)); st.setProperty('--hl', Math.max(1, Math.round(d)) / d + 'px');
-  const hs = $('#hs'), bar = $('#hbar'); if (hs && bar) bar.style.top = Math.round(hs.clientHeight * .88 * d) / d + 'px'; };
+  const hb_ = $('#hbar'); if (hb_) { hb_.style.marginTop = ''; const y = hb_.getBoundingClientRect().top, fy = Math.round(y * d) / d; hb_.style.marginTop = 'calc(23px + ' + (fy - y) + 'px)'; } };
 snapLines(); addEventListener('resize', snapLines);
 
 // Mark the top link for the current page.
@@ -68,18 +68,24 @@ $$('[data-nl]').forEach(b => b.addEventListener('click', openNl));
 $('#nl .nlx').addEventListener('click', closeNl);
 nl.addEventListener('click', e => { if (e.target === nl) closeNl(); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!nl.hidden) closeNl(); else if (!menu.hidden) { setMenu(false); hb.focus(); } });
-['#nrole','#nemail'].forEach(s => $(s).addEventListener('input', () => nerr.textContent = ''));
+['#nrole','#nemail'].forEach(s => { const el = $(s); el.addEventListener('input', () => { nerr.textContent = ''; el.closest('.bl')?.classList.remove('miss'); }); el.addEventListener('change', () => el.closest('.bl')?.classList.remove('miss')); });
+const fitBlank = i => { msr.style.fontSize = getComputedStyle(i).fontSize; msr.textContent = i.value; i.style.width = (msr.offsetWidth + 10) + 'px'; };
+$$('.nls .bl input').forEach(i => { fitBlank(i); i.addEventListener('input', () => fitBlank(i)); });
 nf.addEventListener('submit', async e => { e.preventDefault();
   const role = $('#nrole').value, email = $('#nemail').value; const p = [];
   if (!role) p.push('Pick your role'); if (!okEmail(email)) p.push('enter a valid email');
+  $('#nrole').closest('.bl').classList.toggle('miss', !role); $('#nemail').closest('.bl').classList.toggle('miss', !okEmail(email));
   if (p.length) { nerr.textContent = p.join(' and ') + '.'; return; }
   if (SETTINGS.newsletterEndpoint) { try { await post(SETTINGS.newsletterEndpoint, {email, role}); nf.hidden = true; nok.textContent = 'Thank you. See you next month.'; nok.hidden = false; } catch(err) { nerr.textContent = 'That didn’t go through. Try again in a minute.'; } }
   else { mailto('Newsletter', `Please add me to the monthly email.\n\nI'm a ${role}.\nMy email is ${email}.`); nf.hidden = true; nok.textContent = 'Your email app should open with this ready to send.'; nok.hidden = false; }
 });
-if (!store.get('ag-nl-seen') && !document.body.dataset.nopopup) {
-  let shown = false; const show = () => { if (shown || !menu.hidden) return; shown = true; openNl(); };
-  setTimeout(show, SETTINGS.popupDelayMs);
-  addEventListener('scroll', () => { if (scrollY > document.documentElement.scrollHeight * .4) show(); }, {passive:true});
+// The sign-up pops up by itself only on Solutions pages, once someone has spent 5 seconds there with the
+// tab in view. Anywhere else it opens only from the Join the newsletter buttons.
+if (!store.get('ag-nl-seen') && !document.body.dataset.nopopup && /\/solutions\//.test(location.pathname)) {
+  let spent = 0, last = performance.now();
+  const tick = setInterval(() => { const now = performance.now();
+    if (document.visibilityState === 'visible') spent += now - last; last = now;
+    if (spent >= 5000 && menu.hidden) { clearInterval(tick); if (!store.get('ag-nl-seen')) openNl(); } }, 250);
 }
 
 /* archive filters */
@@ -198,23 +204,77 @@ if (ag) {
 /* contact form: an ad lib sentence, same as the newsletter */
 const cf = $('#cf');
 if (cf) {
-  const fit = i => { msr.style.fontSize = getComputedStyle(i).fontSize; msr.textContent = i.value || i.placeholder; i.style.width = (msr.offsetWidth + 8) + 'px'; };
-  const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+  const lh = t => parseFloat(getComputedStyle(t).lineHeight) || 40;
+  const grow = t => { t.style.height = 'auto'; const l = lh(t); t.style.height = Math.max(2, Math.ceil((t.scrollHeight - 1) / l)) * l + 'px'; };
   const ins = ['#cname','#cemail'].map(s => $(s)), msg = $('#cmsg'), cerr = $('#cerr'), svc = $('#csvc');
-  ins.forEach(i => { fit(i); i.addEventListener('input', () => { fit(i); cerr.textContent = ''; }); });
-  msg.addEventListener('input', () => { grow(msg); cerr.textContent = ''; }); grow(msg);
-  if (document.fonts) document.fonts.ready.then(() => { ins.forEach(fit); grow(msg); });
+  const clear = el => { cerr.textContent = ''; el.closest('.bl')?.classList.remove('miss'); };
+  ins.forEach(i => i.addEventListener('input', () => clear(i)));
+  ['#cind','#csvc'].forEach(s => $(s).addEventListener('change', () => clear($(s))));
+  msg.addEventListener('input', () => { grow(msg); clear(msg); }); grow(msg);
+  if (document.fonts) document.fonts.ready.then(() => { ins.forEach(fitBlank); grow(msg); });
   addEventListener('resize', () => grow(msg));
   const pre = location.hash.startsWith('#service-') && [...svc.options].findIndex(o => o.dataset.k === location.hash.slice(9));
   if (pre > 0) { svc.selectedIndex = pre; sizeSel(svc); }
   cf.addEventListener('submit', async e => { e.preventDefault();
     const name = ins[0].value.trim(), email = ins[1].value.trim(), m = msg.value.trim(), ind = $('#cind').value, s = svc.value;
+    ins[0].closest('.bl').classList.toggle('miss', !name); ins[1].closest('.bl').classList.toggle('miss', !okEmail(email)); msg.closest('.bl').classList.toggle('miss', !m);
     const miss = [!name && 'your name', !okEmail(email) && 'a valid email', !m && 'a little about the project'].filter(Boolean);
     if (miss.length) { cerr.textContent = 'Fill in ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'; return; }
     const data = {name, email, industry: ind, services: s ? [s] : [], message: m};
     if (SETTINGS.contactEndpoint) { try { await post(SETTINGS.contactEndpoint, data); cf.outerHTML = '<p class="ok">Thank you. I’ll be in touch soon.</p>'; } catch(x) { cerr.textContent = 'That didn’t go through. Email me directly at ' + SETTINGS.email + '.'; } }
     else { mailto('New project: ' + name, `Name: ${name}\nEmail: ${email}\nIndustry: ${ind || '—'}\nService: ${s || '—'}\n\n${m}`); $('#cok').textContent = 'Your email app should open with this ready to send.'; }
   });
+}
+
+/* Contact: cards of past work float around the form. They're scattered once per screen size (never over the
+   form), drift slowly, lean away from the pointer, lift on hover, and give a small push outward as you type. */
+const ct = $('#cwrap');
+if (ct) {
+  const cards = $$('.cc', ct), form = $('#cfm'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let st = [], H = ct.clientHeight;
+  const layout = () => {
+    const c = ct.getBoundingClientRect(), f = form.getBoundingClientRect(), W = c.width; H = c.height;
+    const fr = {l: f.left - c.left, t: f.top - c.top, r: f.right - c.left, b: f.bottom - c.top};
+    const sides = W >= 900, pad = sides ? 40 : 30, gap = 16, R = rng(7 + Math.round(W / 50)), placed = [];
+    const [lo, hi] = W >= 900 ? [110, 190] : W > 640 ? [96, 132] : [70, 98];
+    st = cards.map((el, i) => {
+      const w = Math.round(lo + R() * (hi - lo)), h = Math.round(w * 4 / 3);
+      for (let k = 0; k < 900; k++) {
+        const x = 12 + R() * (W - w - 24), y = 92 + R() * (H - h - 104);
+        const hitForm = sides ? (x < fr.r + pad && x + w > fr.l - pad) : (x < fr.r + pad && x + w > fr.l - pad && y < fr.b + pad && y + h > fr.t - pad);
+        if (hitForm || placed.some(o => x < o.x + o.w + gap && x + w + gap > o.x && y < o.y + o.h + gap && y + h + gap > o.y)) continue;
+        const s = {el, x, y, w, h, fromBottom: !sides && y > fr.b ? H - y : null, depth: .4 + R() * .6, ph: R() * 6.28, sp: .25 + R() * .3, sc: 1, push: 0,
+          cx: x + w / 2 - (fr.l + fr.r) / 2, cy: y + h / 2 - (fr.t + fr.b) / 2};
+        const n = Math.hypot(s.cx, s.cy) || 1; s.ux = s.cx / n; s.uy = s.cy / n;
+        placed.push(s); el.hidden = false; el.style.width = w + 'px'; el.style.visibility = 'visible'; return s;
+      }
+      el.hidden = true; return null;
+    }).filter(Boolean);
+    draw(performance.now()); toneQueue();
+  };
+  let px = 0, py = 0, tx = 0, ty = 0, kick = 0;
+  const draw = now => { const t = now / 1000;
+    px += (tx - px) * .06; py += (ty - py) * .06; kick *= .9;
+    for (const s of st) {
+      s.sc += ((s.el.matches(':hover') ? 1.05 : 1) - s.sc) * .12;
+      const a = still ? 0 : 7, y0 = s.fromBottom != null ? H - s.fromBottom : s.y;
+      const dx = Math.sin(t * s.sp + s.ph) * a - px * s.depth * 22 + s.ux * kick * s.depth * 12;
+      const dy = Math.cos(t * s.sp * .8 + s.ph) * a - py * s.depth * 22 + s.uy * kick * s.depth * 12;
+      const rot = still ? 0 : Math.sin(t * s.sp * .6 + s.ph) * 1.2;
+      s.el.style.transform = `translate(${(s.x + dx).toFixed(1)}px,${(y0 + dy).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${s.sc.toFixed(3)})`;
+      s.el.style.zIndex = s.sc > 1.01 ? 2 : '';
+    }
+  };
+  const loop = now => { draw(now); if (!still) requestAnimationFrame(loop); };
+  if (!still) {
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, {passive:true});
+    form.addEventListener('input', () => { kick = Math.min(1, kick + .5); });
+    requestAnimationFrame(loop);
+  } else cards.forEach(c => { c.addEventListener('pointerenter', () => requestAnimationFrame(draw)); c.addEventListener('pointerleave', () => requestAnimationFrame(draw)); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 150); });
+  new ResizeObserver(() => { H = ct.clientHeight; if (still) draw(performance.now()); }).observe(ct);
+  layout(); if (document.fonts) document.fonts.ready.then(layout);
 }
 
 // Home hero slideshow: the bar under the graphic fills one segment per slide (5s, eased), then the
@@ -318,15 +378,19 @@ if (cf) {
    then the next page's pieces settle in from just above. Only what is on screen moves. Nothing moves for reduced motion. */
 {
   const root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PIECES = 'main a:has(.t), main .lbx, main .t:not(a .t):not(.lbx .t):not(.wi .t), main h1:not(.skip), main h2, main p, main li, main summary, main .btn, main .cap, main .sz > div, main .nls, main .al textarea, main .err, main .info .mu, main .info .mu + br + a, .hsc, .hbar, .corner, .wi, .wtip.on, .fo > *, .mn .g, .mn .mf';
+  const PIECES = '.flc, main .hero:not(.hs), main .rule, main nav.row > *, main .panel > *, main details, main .sz, main .lbcap, main a.u, main a:has(.t), main .lbx, main .t:not(a .t):not(.lbx .t):not(.wi .t), main h1:not(.skip), main h2, main p, main li, main summary, main .btn, main .cap, main .sz > div, main .nls, main .al textarea, main .err, main .info .mu, main .info .mu + br + a, .hsc, .hbar, .corner, .wi, .wtip.on, .fo > *, .mn .g, .mn .mf';
   const onScreen = () => { const seen = new Set(); return [...document.querySelectorAll(PIECES)].filter(el => {
     for (const s of seen) if (s.contains(el)) return false;                 // skip pieces inside a piece that already moves
     const r = el.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false;
     if (getComputedStyle(el).visibility === 'hidden' || el.closest('[hidden]')) return false; seen.add(el); return true; }); };
+  // A piece that is already positioned with a transform (the home statement is centred with one; Contact's cards
+  // float on one) keeps it: the motion is added on top rather than replacing it, so nothing jumps at the end.
+  const keeps = el => el.classList.contains('cc') || getComputedStyle(el).transform !== 'none';
   const arrive = () => { if (!root.classList.contains('pt-enter')) return;
     const els = onScreen(); root.classList.remove('pt-enter');
     els.forEach(el => { const r = el.getBoundingClientRect();
-      el.animate([{transform:'translateY(-28px)', opacity:0}, {transform:'none', opacity:1}], {duration:520, delay:Math.min(260, r.top * .25 + r.left * .05), easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards'}); }); };
+      el.animate([{transform:'translateY(-28px)', opacity:0}, {transform:'none', opacity:1}], {duration:520, delay:Math.min(260, r.top * .25 + r.left * .05), easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards', composite:keeps(el) ? 'add' : 'replace'}); });
+    setTimeout(toneQueue, 820); };   // floating cards keep their place: the motion adds to it; re-read header colours once settled
   if (document.readyState === 'complete') arrive(); else addEventListener('load', arrive, {once:true});
   setTimeout(() => root.classList.remove('pt-enter'), 1500);                // never leave the page hidden
   addEventListener('pageshow', e => { if (e.persisted) { root.classList.remove('pt-enter'); document.getAnimations().forEach(a => a.cancel()); } });
@@ -341,7 +405,7 @@ if (cf) {
       tip.style.transformOrigin = `${c.r.left + c.r.width / 2 - t.r.left}px ${c.r.top + c.r.height / 2 - t.r.top}px`; }   // tilt around the card's centre, as one piece
     els.forEach(el => { const {d, tilt, dur, dist} = plan.get(el), grown = el === card && matchMedia('(hover: hover)').matches ? ' scale(1.06)' : '';
       longest = Math.max(longest, d + dur);
-      el.animate([{transform:grown ? grown.trim() : 'none'}, {transform:`translateY(${dist}px) rotate(${tilt}deg)` + grown}], {duration:dur, delay:d, easing:'cubic-bezier(.55,0,1,.45)', fill:'forwards'}); });
+      el.animate([{transform:grown ? grown.trim() : 'none'}, {transform:`translateY(${dist}px) rotate(${tilt}deg)` + grown}], {duration:dur, delay:d, easing:'cubic-bezier(.55,0,1,.45)', fill:'forwards', composite:el !== card && keeps(el) ? 'add' : 'replace'}); });
     setTimeout(() => { location.href = a.href; }, Math.min(640, longest * .82));
   };
   window.agGo = go;
