@@ -12,7 +12,7 @@ Read this page first, then **Layouts** (the eight page types) and **Sitemap** (w
 4. **Never white text on black.** Text is `ink` on `paper` or on a light image. Buttons are outlined, selected states are underlined, dark images carry no text.
 5. **No boxes on fields.** A field is a grey placeholder word on white. Long forms add one faint underline; inline fields get none. A dropdown is its word plus a small chevron, and its open list is white with black text.
 6. **Square everything.** No rounded corners, shadows, gradients, blur or glow. `radius-none` everywhere.
-7. **Navigation lives in the menu, with three shortcuts.** The header is the hamburger and the wordmark at top-left and three pinned links at top-right: FEATURED, ARCHIVE, CONTACT / ABOUT. Nothing else goes in it. The footer is the newsletter link and the socials, nothing else.
+7. **Navigation lives in the menu, with three shortcuts.** The header is the hamburger and the wordmark at top-left and three pinned links at top-right: FEATURED, ARCHIVE, ABOUT, CONTACT (Contact always last, at the far right). Nothing else goes in it. The footer is the newsletter link and the socials, nothing else.
 8. **Links are words.** Underline on hover and for the current or selected item. The only icons are the hamburger, its close ✕, the dropdown chevron and + / ✓ on choices.
 9. **Every line is a 1px hairline.** The hamburger, the X, the hero progress bar, section rules, field underlines and button outlines are all 1px, in ink or at a lower opacity. Nothing is drawn thicker. The hamburger and progress bar snap to whole screen pixels so both lines look identical on scaled displays (125%, 150%).
 
@@ -54,7 +54,7 @@ A 200px circle of gaussian blur (12px, soft-edged) trails the cursor with a litt
 
 ## Images and motion
 
-- **Every image is a link.** Project images open their case study; the home intro image opens About; an industry hero opens the Archive filtered to that industry; the About portrait jumps to Contact. Case-study images open full screen over a blur (Esc, the backdrop or Close shuts it; arrows step through).
+- **Every image is a link.** Project images open their case study; the home intro image opens About; an industry hero opens the Archive filtered to that industry; the About portrait opens Contact; Contact's floating cards open their case studies. Case-study images open full screen over a blur (Esc, the backdrop or Close shuts it; arrows step through).
 - **Motion is eased, never snappy:** cubic-bezier(.2,.8,.2,1), 0.4–0.6s. Images don't blur or change on hover, except Archive cards (below). The menu and the newsletter popup arrive from an 8px blur. Everything is instant for reduced motion.
 - **Page transition: the page falls.** On any link, the pieces on screen (images, tiles, headings, lines of copy, buttons, the footer) drop off the bottom of the screen, each with a small random tilt (up to 9°) and a staggered start, accelerating like gravity (cubic-bezier(.55,0,1,.45), about 0.55s). The next page's pieces settle in from 28px above, top-left first. The header never moves: the hamburger, the wordmark, the top links and the FILTERS link stay put.
 - **The menu button must always work:** it sits above everything else on the page (the header layer is z-index 8) and has a 12px larger invisible hit area all round.
@@ -116,19 +116,19 @@ These are identical on every page. Never add links to them.
 
 - **Header**: the hamburger plus the wordmark at top-left, and three top links at top-right, over the top of the page.
   - The **hamburger is pinned**: fixed 12px from the top and 20px from the left on every page, 40–56px wide with two 1px hairlines 10px apart. It turns ink on light grounds, white on dark grounds, and blends (difference) over photos. No box behind it.
-  - The **top links are pinned too**: FEATURED, ARCHIVE, CONTACT / ABOUT, fixed 12px from the top and 20px from the right, 22px apart, in body caps (11px). The current page's link is underlined. Same ink / white / blend rule as the hamburger. On phone they stack right-aligned at 10px, with CONTACT / ABOUT on two lines, so they clear the wordmark.
+  - The **top links are pinned too**: FEATURED, ARCHIVE, ABOUT, CONTACT, fixed 12px from the top and 20px from the right, 22px apart, in body caps (11px). The current page's link is underlined. Same ink / white / blend rule as the hamburger. On phone they stack right-aligned at 10px, one link per line, so they clear the wordmark.
   - The **wordmark is pinned too**, and its height reacts to scroll speed (see The wordmark).
   - Anything sticky (like the case-study panel) sits at least 72px from the top so it clears the pinned controls, and in-page links scroll with a 72px offset.
 - **Menu**: fills the viewport on `paper` (`z-menu`). The hamburger turns into a ✕ in the same spot. Content starts below the wordmark, lined up with it (`menu-inset`).
   - SOLUTIONS, then the five industries and the five services as two indented lists (22px), separated by space and no labels.
   - FEATURED, ARCHIVE and ABOUT / CONTACT, each with a one-line description hanging 22px beneath it.
   - A muted row of socials and JOIN THE NEWSLETTER at the bottom.
-  - Desktop: two columns (2fr / 1fr), with the Solutions lists side by side. Tablet: the lists stack. Phone: one column, 20px inset, same 11px type with extra tap padding.
-- **Footer**: centred. JOIN THE NEWSLETTER, then INSTAGRAM, BEHANCE, LINKEDIN, PINTEREST. 48px above, 44px below. No ©, no page links.
+  - Desktop: two columns: the main links on the left (1fr) and Solutions on the right (2fr), with its lists side by side. Tablet: the lists stack. Phone: one column, 20px inset, same 11px type with extra tap padding.
+- **Footer**: centred. JOIN THE NEWSLETTER, then INSTAGRAM, COSMOS, LINKEDIN, PINTEREST. 48px above, 44px below. No ©, no page links.
 
 ## Forms
 
-- **Text field**: `lead` style on `paper`, grey caps placeholder (NAME, EMAIL), no box. Forms are written as sentences (the newsletter and the contact form), so blanks sit inline with no line at all.
+- **Text field**: forms are written as sentences (the newsletter and the contact form). Each blank is a 1px ink hairline inline in the sentence, with no box, no placeholder text and no caption; the words around it say what goes there. Answers are in ink caps and the blank widens to fit. Errors turn the blank's line red.
 - **Dropdown**: the current word plus a 6px chevron (1px ink, rotated 45°). Its width fits the chosen option. Grey until chosen, then ink. The open list is white with black text.
 - **Choice list**: "+ ITEM" toggles to "✓ ITEM", underlined.
 - **Button**: full width, 1px ink outline, 15px padding, tracking 0.06em, `hover` fill on hover. One per form. The label is a short verb phrase: SEND INQUIRY, YES, EMAIL ME, ADD TO INQUIRY.

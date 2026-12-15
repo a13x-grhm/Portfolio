@@ -26,26 +26,28 @@ The hamburger and the wordmark at the top-left of every page, and three top link
 - **Over images**: the wordmark stays ink, so choose or crop hero images with a light, calm top-left. The pinned controls follow the tone rule.
 - **Never**: more links than the three top links, search, a cart or inquiry counter, or icons. Everything else lives in the Menu.
 - **Spacer**: pages without a hero start with blank paper, wordmark height × .78 + 64px tall, so content clears the header.
-- **Top links**: FEATURED, ARCHIVE, CONTACT / ABOUT, pinned at the top-right (fixed, 12px down, 20px in, 22px apart) in 11px body caps. The current page's link is underlined. Same tone rule as the hamburger. On phone: stacked and right-aligned at 10px, CONTACT / ABOUT split over two lines. They repeat links from the menu on purpose, as shortcuts.
+- **Top links**: FEATURED, ARCHIVE, ABOUT, CONTACT (Contact at the far right), pinned at the top-right (fixed, 12px down, 20px in, 22px apart) in 11px body caps. The current page's link is underlined. Same tone rule as the hamburger. On phone: stacked and right-aligned at 10px, one link per line. They repeat links from the menu on purpose, as shortcuts.
 
 ## Menu
 
 A full-viewport menu on paper that holds all of the site's navigation, set in hanging indents.
 
-- **Opens** from the hamburger and fills the whole viewport (`z-menu` 2, under the header). Closes from the ✕, with Esc, or when you pick a link.
+- **Opens** from the hamburger and fills the whole viewport (`z-menu` 6, under the header). Closes from the ✕, with Esc, or when you pick a link.
 - **Starts** below the wordmark: top padding = wordmark height × .78 + 70px. Left edge at `menu-inset` (20px + `hamburger` + 18px), lined up with the wordmark. On phone, 20px.
-- **Left column (2fr)**: SOLUTIONS, then two lists indented by `hang` (22px). The five industries come first, then the five services. On desktop the lists sit side by side (56px apart). On tablet and phone they stack, with 14px between them. No labels on either list.
-- **Right column (1fr)**: FEATURED, ARCHIVE, ABOUT / CONTACT. Under each, a one-line description in `ink-muted`, hanging 22px in, max 32ch.
-- **Bottom row**: INSTAGRAM, BEHANCE, LINKEDIN, PINTEREST and JOIN THE NEWSLETTER in `ink-muted`, 48px below the lists.
+- **Left column (1fr)**: FEATURED, ARCHIVE, ABOUT, CONTACT. Under each, a one-line description in `ink-muted`, hanging 22px in, max 32ch.
+- **Right column (2fr)**: SOLUTIONS, then two lists indented by `hang` (22px). The five industries come first, then the five services. On desktop the lists sit side by side (56px apart). On tablet and phone they stack, with 14px between them. No labels on either list.
+- **Bottom row**: INSTAGRAM, COSMOS, LINKEDIN, PINTEREST and JOIN THE NEWSLETTER in `ink-muted`, 48px below the lists.
 - **Type**: the `nav` style (11px, leading 2.1) on every screen size. On phone, add 4px of vertical padding per link for tapping. Don't enlarge the type.
-- **Adding a page**: a main page goes in the right column with a description. A new industry or service goes in its Solutions list.
+- **Adding a page**: a main page goes in the left column with a description. A new industry or service goes in its Solutions list.
+
+- **Layering**: the menu covers the page (z-index 6), above everything on it, including the home statement and Archive's Filters link; only the hamburger, wordmark and top links sit above it. On phone, the main links come first, then Solutions.
 
 ## Footer
 
 The end of every page: JOIN THE NEWSLETTER, then the socials row, centred. Nothing else.
 
 - Padding `space-xl` (48px) above and `space-lg` (44px) below. 18px between the two rows.
-- Socials, in order: INSTAGRAM, BEHANCE, LINKEDIN, PINTEREST. Gap 18px; rows wrap with a 6px gap.
+- Socials, in order: INSTAGRAM, COSMOS, LINKEDIN, PINTEREST. Gap 18px; rows wrap with a 6px gap.
 - JOIN THE NEWSLETTER opens the Newsletter popup.
 - No © line, page links, logo or address. Contact details live on About / Contact.
 - On phone, add 4px of vertical padding to each link for tapping.
@@ -86,16 +88,17 @@ A full-width outline button in ink on paper: the site's only button, and never w
 
 ## TextField
 
-A grey placeholder word on white that turns black as you type. No box, no label above it.
+A blank in a sentence: a 1px ink hairline to write on, inline with the words around it. No box, no placeholder text, no caption. The sentence says what goes there.
 
-- **Type**: the `lead` style (16px, so phones don't zoom), all caps, tracking 0.02em.
-- **Ground**: `paper`. Reset the browser and host styles fully: `appearance: none`, no border, radius, shadow or background image. Set `color-scheme: light`, and force autofill to stay white.
-- **Placeholder**: the field's name in `placeholder` grey (NAME, EMAIL, TELL ME ABOUT YOUR PROJECT). It is also the field's aria-label.
-- **Contact form**: one `field-line` underline and 8px vertical padding.
-- **Inline in a sentence** (popup): no underline, 13em wide, 6px either side.
-- **Error**: one line under the field in the `error` style, sentence case ("Enter a valid email."). Clear it on input.
-- **Focus**: a 1px dotted ink outline, offset 4px.
-- **Message field**: a textarea with the same rules, 3 rows, vertical resize only.
+- **Type**: the sentence's own size (16px in the newsletter, 17–21px on Contact, never under 16px so phones don't zoom), all caps, tracking 0.02em. Answers are set in ink.
+- **Line**: one 1px `ink` hairline under the blank, snapped to device pixels. 6px of space either side of the blank.
+- **Width**: at least 7.5em, then it widens to fit what's typed.
+- **Dropdown blank**: the same hairline, with the 6px down-arrow at the right end. Starts empty.
+- **Message**: ruled hairlines, one per line of text (line height 2.2), starting at two lines and growing as you type.
+- **Ground**: `paper`. Reset browser and host styles fully: `appearance: none`, no border except the hairline, no radius, shadow or background image. `color-scheme: light`; force autofill to stay white.
+- **Focus**: the hairline doubles to 2px.
+- **Error**: the blank's hairline turns `error` red, and one line under the form in the `error` style, sentence case, names every missing blank ("Fill in a valid email and a little about the project."). Clear it on input.
+- **Accessibility**: every blank has an aria-label naming it (Your name, Your email).
 
 ## Dropdown
 
@@ -157,12 +160,13 @@ The case-study page, laid out like a ZARA product page: a stack of images on the
 
 ## NewsletterPopup
 
-"Can I email you?" as a white card over a light scrim. The signup is a sentence with blanks: I'M A [ROLE ⌄] AND MY EMAIL IS [EMAIL].
+"Can I email you?" as a white card over a light scrim. The signup is a sentence with blanks: I'M A ____ ⌄ AND MY EMAIL IS ____.
 
 - **Overlay**: `scrim` over the whole page (`z-popup` 5). A `paper` card up to 540px wide, centred, with square corners and no shadow. Padding 40px 36px 30px, 18px gaps. On phone: a full-width bottom sheet with 34px 20px 24px padding.
-- **Content**: a ✕ top-right; CAN I EMAIL YOU? in the `title` style; "What's happening in creative for your niche, once a month." in `body`; the sentence in `lead`, with an inline Dropdown (ROLE) and an inline TextField (EMAIL), no underlines; the error line; YES, EMAIL ME as an outline Button.
-- **ROLE options**: Hospitality / F&B owner, Retailer, Local business owner, Creative, Church / ministry leader, Fellow designer. Keep them in step with the industries.
-- **Validation**: on submit, ask for both. Errors read like "Pick your role and enter a valid email."
+- **Content**: a ✕ top-right; CAN I EMAIL YOU? in the `title` style; "What's happening in creative for your niche, once a month." in `body`; the sentence in `lead`, with an inline Dropdown and an inline TextField, each a hairline blank with no placeholder text (see TextField); the error line; YES, EMAIL ME as an outline Button.
+- **ROLE options**: Hospitality / F&B owner, Retailer, Local business owner, Creative, Non-profit leader. Keep them in step with the industries.
+- **Validation**: on submit, ask for both; a missing blank's hairline turns red. Errors read like "Pick your role and enter a valid email."
 - **Success**: the form is replaced with "Thank you. See you next month." in `lead`.
-- **Behaviour**: `role="dialog"`, labelled by the headline. Closes with ✕, Esc or a click on the scrim. Shows once per visitor after a short delay or scroll. JOIN THE NEWSLETTER reopens it.
+- **Behaviour**: `role="dialog"`, labelled by the headline. Closes with ✕, Esc or a click on the scrim. Opens by itself only on Solutions pages, after 5 seconds there with the tab in view, once per visitor. JOIN THE NEWSLETTER opens it anywhere.
 - **Connect**: the form posts to your email service (Mailchimp, Kit, Squarespace Email). Send the role as a tag so the monthly email can be split by niche.
+
